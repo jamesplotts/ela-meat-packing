@@ -1,5 +1,7 @@
 # Ela Meat Packing Plant
 
+Mod Catalog: https://jamesplotts.github.io/railroader-mods/#mod=ela-meat-packing
+
 An industry & live-scenery mod for Railroader 0.6 (Maintenance of Way) that adds **Ela Meat Packing Co.** on the flat north bottomland at Ela, across the mainline from Baxterville's Ela Goldmine and spurred off the Ela passing siding (`Sl8e`).
 
 ## Layout & Tracks
@@ -30,7 +32,7 @@ All four switches are graded with frog height differences under `0.3 cm` (`2 cm`
 
 ## Install
 
-Extract the `ElaMeatPacking` folder from `ElaMeatPacking_0.2.0.zip` into `Documents\Railroader\Mods\` (or install with Vortex), enable **Allow Unsafe DLL Mods** in Preferences, and enable **Ela Meat Packing Plant** under **Mods** on the main menu.
+Extract the `ElaMeatPacking` folder from `ElaMeatPacking_0.2.0.zip` into `Documents\Railroader\Mods\`, enable **Allow Unsafe DLL Mods** in Preferences, and enable **Ela Meat Packing Plant** under **Mods** on the main menu.
 
 Before loading an existing save with it for the first time, clear any cars off the Ela passing siding (`Sl8e`).
 
