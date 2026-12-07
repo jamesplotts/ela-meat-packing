@@ -1,0 +1,10 @@
+bin/
+obj/
+Paths.user
+*.user
+.vs/
+.vscode/
+__pycache__/
+*.pyc
+0Harmony.dll
+ElaMeatPacking.dll

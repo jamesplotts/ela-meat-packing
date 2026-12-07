@@ -1,0 +1,1216 @@
+{
+  "graph": {
+    "nodes": {
+      "jamesplotts/elameatpacking/siding-sw": {
+        "position": [
+          9373.085,
+          546.5894,
+          7483.5244
+        ],
+        "rotation": [
+          0.3331,
+          290.5348,
+          0.0
+        ]
+      },
+      "jamesplotts/elameatpacking/lead-end": {
+        "position": [
+          9322.3222,
+          546.2058,
+          7523.951
+        ],
+        "rotation": [
+          0.3331,
+          326.5332,
+          0.0
+        ]
+      },
+      "jamesplotts/elameatpacking/sw1": {
+        "position": [
+          9314.3262,
+          546.08,
+          7536.047
+        ],
+        "rotation": [
+          0.0,
+          326.5332,
+          0.0
+        ]
+      },
+      "jamesplotts/elameatpacking/t1-start": {
+        "position": [
+          9263.5634,
+          546.08,
+          7576.4736
+        ],
+        "rotation": [
+          0.0,
+          290.5332,
+          0.0
+        ]
+      },
+      "jamesplotts/elameatpacking/t1-end": {
+        "position": [
+          9096.0896,
+          546.08,
+          7639.2002
+        ],
+        "rotation": [
+          0.0,
+          290.5332,
+          0.0
+        ]
+      },
+      "jamesplotts/elameatpacking/sw2": {
+        "position": [
+          9292.268,
+          546.08,
+          7569.4152
+        ],
+        "rotation": [
+          0.0,
+          326.5332,
+          0.0
+        ]
+      },
+      "jamesplotts/elameatpacking/t3-start": {
+        "position": [
+          9241.5052,
+          546.08,
+          7609.8419
+        ],
+        "rotation": [
+          0.0,
+          290.5332,
+          0.0
+        ]
+      },
+      "jamesplotts/elameatpacking/t3-end": {
+        "position": [
+          9190.4914,
+          546.08,
+          7628.9489
+        ],
+        "rotation": [
+          0.0,
+          290.5332,
+          0.0
+        ]
+      },
+      "jamesplotts/elameatpacking/t2-mid": {
+        "position": [
+          9254.8682,
+          546.08,
+          7625.9915
+        ],
+        "rotation": [
+          0.0,
+          326.5332,
+          0.0
+        ]
+      },
+      "jamesplotts/elameatpacking/t2-start": {
+        "position": [
+          9204.1054,
+          546.08,
+          7666.4181
+        ],
+        "rotation": [
+          0.0,
+          290.5332,
+          0.0
+        ]
+      },
+      "jamesplotts/elameatpacking/t2-end": {
+        "position": [
+          9118.3186,
+          546.08,
+          7698.5492
+        ],
+        "rotation": [
+          0.0,
+          290.5332,
+          0.0
+        ]
+      },
+      "jamesplotts/elameatpacking/t4-mid": {
+        "position": [
+          9244.6663,
+          546.08,
+          7641.4243
+        ],
+        "rotation": [
+          0.0,
+          326.5332,
+          0.0
+        ]
+      },
+      "jamesplotts/elameatpacking/t4-start": {
+        "position": [
+          9206.9568,
+          546.08,
+          7671.4555
+        ],
+        "rotation": [
+          0.0,
+          290.5332,
+          0.0
+        ]
+      },
+      "jamesplotts/elameatpacking/t4-end": {
+        "position": [
+          9120.324,
+          546.08,
+          7703.9035
+        ],
+        "rotation": [
+          0.0,
+          290.5332,
+          0.0
+        ]
+      }
+    },
+    "segments": {
+      "Sl8e": {
+        "a": "Nkbia",
+        "b": "jamesplotts/elameatpacking/siding-sw",
+        "groupId": ""
+      },
+      "jamesplotts/elameatpacking/siding-west": {
+        "a": "jamesplotts/elameatpacking/siding-sw",
+        "b": "Nootp",
+        "groupId": ""
+      },
+      "jamesplotts/elameatpacking/lead-curve": {
+        "a": "jamesplotts/elameatpacking/siding-sw",
+        "b": "jamesplotts/elameatpacking/lead-end",
+        "groupId": "",
+        "speedLimit": 15
+      },
+      "jamesplotts/elameatpacking/lead-tan": {
+        "a": "jamesplotts/elameatpacking/lead-end",
+        "b": "jamesplotts/elameatpacking/sw1",
+        "groupId": "",
+        "speedLimit": 15
+      },
+      "jamesplotts/elameatpacking/ladder": {
+        "a": "jamesplotts/elameatpacking/sw1",
+        "b": "jamesplotts/elameatpacking/sw2",
+        "groupId": "",
+        "speedLimit": 15
+      },
+      "jamesplotts/elameatpacking/t1-curve": {
+        "a": "jamesplotts/elameatpacking/sw1",
+        "b": "jamesplotts/elameatpacking/t1-start",
+        "groupId": "",
+        "speedLimit": 15
+      },
+      "jamesplotts/elameatpacking/t1-straight": {
+        "a": "jamesplotts/elameatpacking/t1-start",
+        "b": "jamesplotts/elameatpacking/t1-end",
+        "groupId": "",
+        "speedLimit": 15
+      },
+      "jamesplotts/elameatpacking/t3-curve": {
+        "a": "jamesplotts/elameatpacking/sw2",
+        "b": "jamesplotts/elameatpacking/t3-start",
+        "groupId": "",
+        "speedLimit": 15
+      },
+      "jamesplotts/elameatpacking/t3-straight": {
+        "a": "jamesplotts/elameatpacking/t3-start",
+        "b": "jamesplotts/elameatpacking/t3-end",
+        "groupId": "",
+        "speedLimit": 15
+      },
+      "jamesplotts/elameatpacking/t2-lead": {
+        "a": "jamesplotts/elameatpacking/sw2",
+        "b": "jamesplotts/elameatpacking/t2-mid",
+        "groupId": "",
+        "speedLimit": 15
+      },
+      "jamesplotts/elameatpacking/t2-curve": {
+        "a": "jamesplotts/elameatpacking/t2-mid",
+        "b": "jamesplotts/elameatpacking/t2-start",
+        "groupId": "",
+        "speedLimit": 15
+      },
+      "jamesplotts/elameatpacking/t2-straight": {
+        "a": "jamesplotts/elameatpacking/t2-start",
+        "b": "jamesplotts/elameatpacking/t2-end",
+        "groupId": "",
+        "speedLimit": 15
+      },
+      "jamesplotts/elameatpacking/t4-lead": {
+        "a": "jamesplotts/elameatpacking/t2-mid",
+        "b": "jamesplotts/elameatpacking/t4-mid",
+        "groupId": "",
+        "speedLimit": 15
+      },
+      "jamesplotts/elameatpacking/t4-curve": {
+        "a": "jamesplotts/elameatpacking/t4-mid",
+        "b": "jamesplotts/elameatpacking/t4-start",
+        "groupId": "",
+        "speedLimit": 15
+      },
+      "jamesplotts/elameatpacking/t4-straight": {
+        "a": "jamesplotts/elameatpacking/t4-start",
+        "b": "jamesplotts/elameatpacking/t4-end",
+        "groupId": "",
+        "speedLimit": 15
+      }
+    }
+  },
+  "ops": {
+    "areas": {
+      "ela": {
+        "industries": {
+          "ela-meat-packing": {
+            "name": "Ela Meat Packing Co.",
+            "position": [
+              9179.676,
+              546.08,
+              7628.5831
+            ],
+            "usesContract": true,
+            "trackSpans": {
+              "mp-cattle": [
+                "jamesplotts/elameatpacking/t2-straight|a|6.000",
+                "jamesplotts/elameatpacking/t2-straight|b|6.000"
+              ],
+              "mp-meat": [
+                "jamesplotts/elameatpacking/t1-straight|a|4.000",
+                "jamesplotts/elameatpacking/t1-straight|b|8.000"
+              ],
+              "mp-hides": [
+                "jamesplotts/elameatpacking/t3-straight|a|4.000",
+                "jamesplotts/elameatpacking/t3-straight|b|4.000"
+              ]
+            },
+            "components": {
+              "formula": {
+                "kind": "FormulaicIndustryComponent",
+                "inputTerms": [
+                  {
+                    "loadId": "scold/livestock",
+                    "unitsPerDay": 180000.0
+                  }
+                ],
+                "outputTerms": [
+                  {
+                    "loadId": "scold/meat",
+                    "unitsPerDay": 120000.0
+                  },
+                  {
+                    "loadId": "rr/hides",
+                    "unitsPerDay": 24000.0
+                  }
+                ],
+                "name": "Ela Meat Packing Co.",
+                "trackSpans": []
+              },
+              "cattle": {
+                "kind": "IndustryUnloader",
+                "loadId": "scold/livestock",
+                "carUnloadRate": 450000.0,
+                "storageConsumptionRate": 0.0,
+                "maxStorage": 240000.0,
+                "orderAwayEmpties": true,
+                "orderLoads": true,
+                "name": "Ela Meat Packing Stockyard (MP-2)",
+                "trackSpans": [
+                  "mp-cattle"
+                ],
+                "carTypeFilter": "S*"
+              },
+              "meat": {
+                "kind": "IndustryLoader",
+                "loadId": "scold/meat",
+                "carLoadRate": 450000.0,
+                "productionRate": 0.0,
+                "maxStorage": 180000.0,
+                "orderAwayLoaded": true,
+                "orderEmpties": true,
+                "name": "Ela Meat Packing Reefer Dock (MP-1)",
+                "trackSpans": [
+                  "mp-meat"
+                ],
+                "carTypeFilter": "R*,XM"
+              },
+              "hides": {
+                "kind": "IndustryLoader",
+                "loadId": "rr/hides",
+                "carLoadRate": 200000.0,
+                "productionRate": 0.0,
+                "maxStorage": 80000.0,
+                "orderAwayLoaded": true,
+                "orderEmpties": true,
+                "name": "Ela Meat Packing Hide & Supply (MP-3)",
+                "trackSpans": [
+                  "mp-hides"
+                ],
+                "carTypeFilter": "XM*"
+              },
+              "ice": {
+                "kind": "IndustryUnloader",
+                "loadId": "scold/block-ice",
+                "carUnloadRate": 300000.0,
+                "storageConsumptionRate": 35000.0,
+                "maxStorage": 120000.0,
+                "orderAwayEmpties": true,
+                "orderLoads": true,
+                "name": "Ela Meat Packing Hide & Supply (MP-3)",
+                "trackSpans": [
+                  "mp-hides"
+                ],
+                "carTypeFilter": "R*,XM"
+              },
+              "salt": {
+                "kind": "IndustryUnloader",
+                "loadId": "rr/salt",
+                "carUnloadRate": 300000.0,
+                "storageConsumptionRate": 25000.0,
+                "maxStorage": 100000.0,
+                "orderAwayEmpties": true,
+                "orderLoads": true,
+                "name": "Ela Meat Packing Hide & Supply (MP-3)",
+                "trackSpans": [
+                  "mp-hides"
+                ],
+                "carTypeFilter": "XM*"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "objects": {
+    "jamesplotts/elameatpacking/ice-house": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.nick-building-pack/union-ice-company",
+      "position": [
+        9229.5489,
+        546.08,
+        7602.0811
+      ],
+      "rotation": [
+        0.0,
+        20.5332,
+        0.0
+      ],
+      "scale": [
+        0.5,
+        0.92,
+        0.9
+      ]
+    },
+    "jamesplotts/elameatpacking/butcher-plant": {
+      "kind": "Prop",
+      "identifier": "rr/gcs-stenzel-mfg",
+      "position": [
+        9185.1843,
+        546.08,
+        7631.8855
+      ],
+      "rotation": [
+        0.0,
+        110.5332,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/elameatpacking/cold-storage-house": {
+      "kind": "Prop",
+      "identifier": "rr/freight-house-general",
+      "position": [
+        9127.728,
+        546.08,
+        7633.864
+      ],
+      "rotation": [
+        0.0,
+        290.5332,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/elameatpacking/meat-dock-link": {
+      "kind": "Prop",
+      "identifier": "rr/deck-modular-10ft-by-40ft",
+      "position": [
+        9184.8361,
+        546.08,
+        7609.8582
+      ],
+      "rotation": [
+        0.0,
+        20.5332,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/elameatpacking/boiler-house": {
+      "kind": "Prop",
+      "identifier": "rr/brick-substation-medium",
+      "position": [
+        9193.6668,
+        546.08,
+        7617.4697
+      ],
+      "rotation": [
+        0.0,
+        290.5332,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/elameatpacking/smokestack": {
+      "kind": "Prop",
+      "identifier": "rr/power-house-stack",
+      "position": [
+        9205.0798,
+        546.08,
+        7613.729
+      ],
+      "rotation": [
+        0.0,
+        290.5332,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/elameatpacking/brine-tank-1": {
+      "kind": "Prop",
+      "identifier": "rr/industrial-tank2",
+      "position": [
+        9212.0577,
+        546.08,
+        7608.1255
+      ],
+      "rotation": [
+        0.0,
+        290.5332,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/elameatpacking/brine-tank-2": {
+      "kind": "Prop",
+      "identifier": "rr/industrial-tank2",
+      "position": [
+        9213.7413,
+        546.08,
+        7612.6205
+      ],
+      "rotation": [
+        0.0,
+        290.5332,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/elameatpacking/stockyard-main": {
+      "kind": "Prop",
+      "identifier": "jamesplotts/stockyard-main-pen",
+      "position": [
+        9169.7167,
+        546.08,
+        7655.5922
+      ],
+      "rotation": [
+        0.0,
+        290.5332,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/elameatpacking/stockyard-west": {
+      "kind": "Prop",
+      "identifier": "jamesplotts/stockyard-l-pen",
+      "position": [
+        9136.753,
+        546.08,
+        7667.9386
+      ],
+      "rotation": [
+        0.0,
+        290.5332,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/elameatpacking/cattle-trailer-staged": {
+      "kind": "Prop",
+      "identifier": "jamesplotts/cattle-semi-trailer",
+      "position": [
+        9140.1825,
+        546.08,
+        7608.6703
+      ],
+      "rotation": [
+        0.0,
+        290.5332,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/elameatpacking/hide-supply-house": {
+      "kind": "Prop",
+      "identifier": "rr/oil-supply-house",
+      "position": [
+        9223.9729,
+        546.08,
+        7627.1083
+      ],
+      "rotation": [
+        0.0,
+        290.5332,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/elameatpacking/supply-dock-1": {
+      "kind": "Prop",
+      "identifier": "rr/deck-modular-10ft-by-40ft",
+      "position": [
+        9227.3575,
+        546.08,
+        7619.0385
+      ],
+      "rotation": [
+        0.0,
+        20.5332,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/elameatpacking/supply-dock-2": {
+      "kind": "Prop",
+      "identifier": "rr/deck-modular-10ft-by-40ft",
+      "position": [
+        9215.4643,
+        546.08,
+        7623.493
+      ],
+      "rotation": [
+        0.0,
+        20.5332,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/elameatpacking/supply-dock-ramp": {
+      "kind": "Prop",
+      "identifier": "rr/deck-modular-ramp-10ft-by-20ft",
+      "position": [
+        9233.304,
+        546.08,
+        7616.8112
+      ],
+      "rotation": [
+        0.0,
+        200.5332,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/elameatpacking/plant-office": {
+      "kind": "Prop",
+      "identifier": "rr/roadmaster-office",
+      "position": [
+        9224.4647,
+        546.08,
+        7577.1028
+      ],
+      "rotation": [
+        0.0,
+        290.5332,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/elameatpacking/truck-scale": {
+      "kind": "Prop",
+      "identifier": "rr/small-truck-scale",
+      "position": [
+        9220.7818,
+        546.08,
+        7567.2699
+      ],
+      "rotation": [
+        0.0,
+        290.5332,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/elameatpacking/utility-shed": {
+      "kind": "Prop",
+      "identifier": "rr/utility-shed",
+      "position": [
+        9204.2132,
+        546.08,
+        7585.7558
+      ],
+      "rotation": [
+        0.0,
+        290.5332,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/elameatpacking/truck-1": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.rex-truck-pack-1/rex-truck1",
+      "position": [
+        9188.8789,
+        546.08,
+        7590.4313
+      ],
+      "rotation": [
+        0.0,
+        290.5332,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/elameatpacking/truck-2": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.rex-truck-pack-1/rex-truck3",
+      "position": [
+        9173.8954,
+        546.08,
+        7596.0433
+      ],
+      "rotation": [
+        0.0,
+        110.5332,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/elameatpacking/truck-3": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.rex-truck-pack-1/rex-truck4",
+      "position": [
+        9244.7163,
+        546.08,
+        7568.4498
+      ],
+      "rotation": [
+        0.0,
+        308.5332,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/elameatpacking/crate-1": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.scenery-crates/crate01",
+      "position": [
+        9187.7917,
+        547.244,
+        7608.9114
+      ],
+      "rotation": [
+        -90.0,
+        290.5332,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/elameatpacking/crate-2": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.scenery-crates/crate02",
+      "position": [
+        9185.5207,
+        547.642,
+        7609.9756
+      ],
+      "rotation": [
+        -90.0,
+        302.5332,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/elameatpacking/crate-3": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.scenery-crates/palette01",
+      "position": [
+        9182.6412,
+        547.261,
+        7610.8405
+      ],
+      "rotation": [
+        -90.0,
+        282.5332,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/elameatpacking/crate-4": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.scenery-crates/crate03",
+      "position": [
+        9221.7913,
+        547.642,
+        7621.2834
+      ],
+      "rotation": [
+        -90.0,
+        295.5332,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/elameatpacking/crate-5": {
+      "kind": "Prop",
+      "identifier": "rtm.mow.scenery-crates/crate02",
+      "position": [
+        9218.0454,
+        547.642,
+        7622.6865
+      ],
+      "rotation": [
+        -90.0,
+        280.5332,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/elameatpacking/plant-road": {
+      "kind": "Builtin",
+      "builtinId": "road",
+      "params": {
+        "points": {
+          "a": {
+            "position": [
+              71.0944,
+              0.0,
+              -38.2675
+            ],
+            "rotation": [
+              0.0,
+              290.5332,
+              0.0
+            ],
+            "width": 6.7
+          },
+          "b": {
+            "position": [
+              43.1757,
+              0.0,
+              -27.2768
+            ],
+            "rotation": [
+              0.0,
+              290.5332,
+              0.0
+            ],
+            "width": 6.7
+          },
+          "c": {
+            "position": [
+              19.9042,
+              0.0,
+              -18.1334
+            ],
+            "rotation": [
+              0.0,
+              290.5332,
+              0.0
+            ],
+            "width": 6.7
+          },
+          "d": {
+            "position": [
+              -22.0615,
+              0.0,
+              -1.8814
+            ],
+            "rotation": [
+              0.0,
+              290.5332,
+              0.0
+            ],
+            "width": 6.7
+          },
+          "e": {
+            "position": [
+              -78.0742,
+              0.0,
+              19.6318
+            ],
+            "rotation": [
+              0.0,
+              290.5332,
+              0.0
+            ],
+            "width": 6.5
+          },
+          "f": {
+            "position": [
+              -117.4093,
+              0.0,
+              42.9074
+            ],
+            "rotation": [
+              0.0,
+              330.5332,
+              0.0
+            ],
+            "width": 6.2
+          },
+          "g": {
+            "position": [
+              -116.953,
+              0.0,
+              72.636
+            ],
+            "rotation": [
+              0.0,
+              20.5332,
+              0.0
+            ],
+            "width": 6.5
+          },
+          "h": {
+            "position": [
+              -103.3861,
+              0.0,
+              97.4541
+            ],
+            "rotation": [
+              0.0,
+              5.5332,
+              0.0
+            ],
+            "width": 7.5
+          }
+        },
+        "yOffset": -0.05,
+        "renderMesh": false
+      },
+      "position": [
+        9200.8776,
+        546.08,
+        7585.4033
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "sy-wye-way": {
+      "params": {
+        "points": {
+          "g": {
+            "position": [
+              -227.517578,
+              -0.1264,
+              88.69043
+            ]
+          },
+          "i": {
+            "position": [
+              -144.4595,
+              -0.1364,
+              56.937
+            ],
+            "rotation": [
+              0.0,
+              110.9254,
+              0.0
+            ],
+            "width": 6.70560026
+          },
+          "j": {
+            "position": [
+              -122.8644,
+              -0.1364,
+              48.6811
+            ],
+            "rotation": [
+              0.0,
+              110.9254,
+              0.0
+            ],
+            "width": 6.70560026
+          },
+          "k": {
+            "position": [
+              -115.5719,
+              -0.1564,
+              45.8932
+            ],
+            "rotation": [
+              0.0,
+              110.9254,
+              0.0
+            ],
+            "width": 6.70560026
+          },
+          "l": {
+            "position": [
+              -107.9139,
+              -0.1164,
+              42.9655
+            ],
+            "rotation": [
+              0.0,
+              110.9254,
+              0.0
+            ],
+            "width": 6.70560026
+          },
+          "m": {
+            "position": [
+              -87.98,
+              0.2936,
+              35.3447
+            ],
+            "rotation": [
+              0.0,
+              110.9254,
+              0.0
+            ],
+            "width": 6.70560026
+          }
+        }
+      }
+    },
+    "jamesplotts/elameatpacking/pad-main": {
+      "kind": "RectangleMask",
+      "sizeX": 108.0,
+      "sizeZ": 246.0,
+      "order": 0,
+      "radius": 4.0,
+      "falloff": 15.0,
+      "flattenHeightmap": true,
+      "biomeClass": 23,
+      "position": [
+        9180.4933,
+        546.08,
+        7633.6162
+      ],
+      "rotation": [
+        0.0,
+        290.5332,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/elameatpacking/pad-west-apron": {
+      "kind": "RectangleMask",
+      "sizeX": 48.0,
+      "sizeZ": 40.0,
+      "order": 1,
+      "radius": 3.0,
+      "falloff": 4.0,
+      "flattenHeightmap": false,
+      "biomeClass": 80,
+      "position": [
+        9090.708,
+        546.08,
+        7670.4484
+      ],
+      "rotation": [
+        0.0,
+        290.5332,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/elameatpacking/pad-stockyard-dirt": {
+      "kind": "RectangleMask",
+      "sizeX": 34.0,
+      "sizeZ": 82.0,
+      "order": 1,
+      "radius": 2.0,
+      "falloff": 4.0,
+      "flattenHeightmap": false,
+      "biomeClass": 22,
+      "position": [
+        9155.5526,
+        546.08,
+        7661.1109
+      ],
+      "rotation": [
+        0.0,
+        290.5332,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/elameatpacking/pad-office-parking": {
+      "kind": "RectangleMask",
+      "sizeX": 24.0,
+      "sizeZ": 95.0,
+      "order": 1,
+      "radius": 2.0,
+      "falloff": 3.0,
+      "flattenHeightmap": false,
+      "biomeClass": 80,
+      "position": [
+        9206.8489,
+        546.08,
+        7579.9633
+      ],
+      "rotation": [
+        0.0,
+        290.5332,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/elameatpacking/pad-lead-clear": {
+      "kind": "RectangleMask",
+      "sizeX": 24.0,
+      "sizeZ": 105.0,
+      "order": -1,
+      "radius": 2.0,
+      "falloff": 8.0,
+      "flattenHeightmap": false,
+      "biomeClass": 23,
+      "position": [
+        9306.8178,
+        546.08,
+        7540.3847
+      ],
+      "rotation": [
+        0.0,
+        326.5332,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  }
+}

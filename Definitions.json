@@ -1,0 +1,79 @@
+{
+  "objects": [
+    {
+      "identifier": "jamesplotts/cattle-semi-trailer",
+      "metadata": {
+        "name": "Cattle Semi-Trailer (Closed)",
+        "description": "1940s-50s 30 ft wooden slatted tandem-axle livestock semi-trailer with closed rear gates",
+        "tags": ["cattle", "livestock", "trailer", "semi", "meat-packing"],
+        "credits": "jamesplotts"
+      },
+      "definition": {
+        "kind": "Prop",
+        "modelIdentifier": "rr/utility-shed",
+        "cullingRadius": 75,
+        "components": {}
+      }
+    },
+    {
+      "identifier": "jamesplotts/cattle-semi-trailer-open",
+      "metadata": {
+        "name": "Cattle Semi-Trailer (Open Gates)",
+        "description": "1940s-50s 30 ft wooden slatted tandem-axle livestock semi-trailer with rear gates swung open for unloading",
+        "tags": ["cattle", "livestock", "trailer", "semi", "meat-packing"],
+        "credits": "jamesplotts"
+      },
+      "definition": {
+        "kind": "Prop",
+        "modelIdentifier": "rr/utility-shed",
+        "cullingRadius": 75,
+        "components": {}
+      }
+    },
+    {
+      "identifier": "jamesplotts/semi-tractor",
+      "metadata": {
+        "name": "1940s-50s Semi Tractor",
+        "description": "1940s-50s vintage 4x2 conventional-cab semi tractor with fifth wheel, saddle fuel tanks, and vertical exhaust stack",
+        "tags": ["truck", "semi", "tractor", "livestock", "meat-packing"],
+        "credits": "jamesplotts"
+      },
+      "definition": {
+        "kind": "Prop",
+        "modelIdentifier": "rr/utility-shed",
+        "cullingRadius": 75,
+        "components": {}
+      }
+    },
+    {
+      "identifier": "jamesplotts/stockyard-l-pen",
+      "metadata": {
+        "name": "L-Shaped Timber Stockyard Pen",
+        "description": "Weathered 6 ft timber cattle holding pens with north railcar chute, 90-degree west semi-trailer unloading chute, and closed gates",
+        "tags": ["stockyard", "cattle", "pen", "chute", "meat-packing"],
+        "credits": "jamesplotts"
+      },
+      "definition": {
+        "kind": "Prop",
+        "modelIdentifier": "rr/utility-shed",
+        "cullingRadius": 110,
+        "components": {}
+      }
+    },
+    {
+      "identifier": "jamesplotts/stockyard-main-pen",
+      "metadata": {
+        "name": "Main Timber Stockyard Pen",
+        "description": "Weathered 6 ft timber cattle stockyard with north railcar chute, south butcher house chute, water troughs, and closed gates",
+        "tags": ["stockyard", "cattle", "pen", "chute", "meat-packing"],
+        "credits": "jamesplotts"
+      },
+      "definition": {
+        "kind": "Prop",
+        "modelIdentifier": "rr/utility-shed",
+        "cullingRadius": 120,
+        "components": {}
+      }
+    }
+  ]
+}
