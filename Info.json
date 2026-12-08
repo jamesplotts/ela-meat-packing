@@ -1,10 +1,10 @@
 {
   "identifier": "jamesplotts/ela-meat-packing",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "name": "Ela Meat Packing Plant",
   "author": "jamesplotts",
   "url": "https://github.com/jamesplotts/ela-meat-packing",
-  "description": "Adds Ela Meat Packing Co. on the north bottomland at Ela opposite the gold mine, spurred off the Ela siding with 4 industrial tracks (reefer/icing dock, 5-chute stockyard unloading track, parallel stockyard holding siding, and hide/supply track), live animated cattle, Railroader crew cowboys, 19 swinging gates, an animated cattle semi-truck, and dusk/dawn yard & icing platform lighting.",
+  "description": "Adds Ela Meat Packing Co. on the north riverside bottomland at Ela as a double-ended 4-track industrial complex (connected east via Ela Farm Supply and west off the mainline, leaving the Ela passing siding untouched for full compatibility with Slightly Mail Service - Bryson and Baxterville's Ela Goldmine), featuring a reefer/icing dock, 5-chute stockyard unloading track, parallel stockyard holding siding, hide/supply track, live animated cattle, Railroader crew cowboys, 19 swinging gates, an animated cattle semi-truck, and dusk/dawn yard & icing platform lighting.",
   "assemblies": [
     "ElaMeatPacking.dll"
   ],

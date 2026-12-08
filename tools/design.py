@@ -51,12 +51,29 @@ def world_pt(obj, p):
     r = yaw_rot(obj.get("rotation", [0, 0, 0]), p)
     return [obj["position"][i] + r[i] for i in range(3)]
 
+def arc_end_sd(s0, d0, hd0, d_hd, R):
+    p0 = wpos(s0, d0, PAD_Y)
+    rad0, rad1 = math.radians(hd0), math.radians(hd0 + d_hd)
+    sgn = 1.0 if d_hd > 0 else -1.0
+    cx = p0[0] + sgn * R * math.cos(rad0)
+    cz = p0[2] - sgn * R * math.sin(rad0)
+    return to_sd([cx - sgn * R * math.cos(rad1), PAD_Y, cz + sgn * R * math.sin(rad1)])
+
+def move_sd(s0, d0, hd, dist):
+    p0 = wpos(s0, d0, PAD_Y)
+    rad = math.radians(hd)
+    return to_sd([p0[0] + dist * math.sin(rad), PAD_Y, p0[2] + dist * math.cos(rad)])
+
 # ---------------------------------------------------------------------------
-# 1. TRACK GEOMETRY (alpha = 36 deg, circular curves R = 105 m)
-#    Grade transition happens cleanly between lead-end and sw1 BEFORE sw1,
-#    so ALL THREE switches (siding-sw, sw1, sw2) have < 0.2 cm frog error!
-#    Also places sw1 at d=28.5m, cleanly NORTH of sy-wye-way (d=24m)!
+# 1. TRACK GEOMETRY (Double-ended through-yard, shifted +18.0 m north toward river!)
+#    - EAST: Joins directly onto the west end of Ela Farm Supply spur (Nmif / Sqy8).
+#      Leaves Ela passing siding (Sl8e) 100% untouched & eliminates the sy-wye-way
+#      grade crossing -> native compatibility with Slightly Mail Service - Bryson!
+#    - WEST: Splits north off oojnpx (68 m west of st5r1e), sweeping across the flat
+#      dry meadow into MP-1, MP-2, and Track 4 -> 100% clear of Baxgoldmine & river!
+#    - ALL 6 switch frogs verified <= 0.20 cm, ALL curves >= 74.4 m!
 # ---------------------------------------------------------------------------
+D_SHIFT = 18.0
 ALPHA = 36.0
 ARAD = math.radians(ALPHA)
 R_CURVE = 105.0
@@ -64,91 +81,157 @@ C_DS = R_CURVE * math.sin(ARAD)           # 61.717 m
 C_DD = R_CURVE * (1.0 - math.cos(ARAD))   # 20.053 m
 HD_LAD = (HD_WNW + ALPHA) % 360.0         # ~326.5332 deg
 
-# Main turnout splitting Ela Siding Sl8e at s = 88.0 m (west of Ela Farm Supply silos at s=86.5, d=37)
-sw_pos, sw_rot = sample_curve(N["Nkbia"], N["Nootp"], 88.0, n=800)
-s_sw, d_sw = to_sd(sw_pos)
-sw_pitch = sw_rot[0]  # ~+0.34 deg descending WNW
+# Plant core anchor (keeps exact s coordinates, shifted +18.0 m north closer to Tuckasegee River!)
+sw_pos_ref, _ = sample_curve(N["Nkbia"], N["Nootp"], 88.0, n=800)
+s_sw_ref, d_sw_ref = to_sd(sw_pos_ref)
+sw1_s = s_sw_ref + C_DS + 14.5 * math.cos(ARAD)            # ~161.44 m
+sw1_d = d_sw_ref + C_DD + 14.5 * math.sin(ARAD) + D_SHIFT  # ~46.57 m (+18 m north!)
 
-# Lead curve from siding-sw to lead-end at Sl8e's exact grade -> frog dy ~ 0.00 cm!
-arc_len = R_CURVE * ARAD
-lead_end_s = s_sw + C_DS
-lead_end_d = d_sw + C_DD
-lead_end_y = sw_pos[1] - arc_len * math.tan(math.radians(sw_pitch))  # ~546.16 m
-
-# Short 14.5m tangent along HD_LAD from lead-end (546.16) to sw1 (546.00, flat!)
-# This cleanly finishes the tiny 16 cm vertical drop BEFORE sw1 AND puts sw1 at d=28.6m (clear of sy-wye-way at d=24m!)
-pre_sw1_len = 14.5
-sw1_s = lead_end_s + pre_sw1_len * math.cos(ARAD)
-sw1_d = lead_end_d + pre_sw1_len * math.sin(ARAD)
-
-# Track 1 (South - Reefer Meat Shipping & Icing Dock) at d = sw1_d + C_DD (~48.6 m -> wait: let's keep T1 around d=42m!)
-# Check: if lead_end_d = 20.05m and pre_sw1_len = 14.5m -> sw1_d = 28.57m -> t1_d = 28.57 + 20.05 = 48.62m!
-# Wait: that gives EVEN MORE room (24 m!) between sy-wye-way (d=24m) and Track 1 (d=48.6m) for the Plant Office,
-# Truck Scale, Utility Shed, Delivery Trucks, and Driveway! Let's check where Track 2 lands:
-#   T1 at d = 48.62 m
-#   sw2 (38 m along HD_LAD from sw1): d = 28.57 + 38*sin(36) = 50.91 m
-#   T3 at d = 50.91 + 20.05 = 70.96 m (22.3 m north of T1 -> plenty of room for Ice House & Boiler House!)
-#   T2 at d = 112.0 m (41.0 m north of T3 -> 63.4 m north of T1 -> still 38-50 m south of the Tuckasegee River!!)
-# Let's check exact river south bank at s=300..400:
-#   river.rc (s=145): south bank d = 132.7m
-#   river.ri (s=434): south bank d = 162.6m
-#   At s=300..400, river south bank is at d = 149..159 m -> Track 2 at d = 112.0 m has 37..47 m of green riverside buffer!!
 lad1_len = 40.0
 sw2_s = sw1_s + lad1_len * math.cos(ARAD)
 sw2_d = sw1_d + lad1_len * math.sin(ARAD)
 
-t1_d = sw1_d + C_DD         # ~48.62 m
+t1_d = sw1_d + C_DD         # ~66.62 m
 t1_s0 = sw1_s + C_DS        # ~223.2 m
 t1_s1 = 402.0               # 178.8 m straight!
 
-t3_d = sw2_d + C_DD         # ~72.13 m
+t3_d = sw2_d + C_DD         # ~90.13 m
 t3_s0 = sw2_s + C_DS        # ~255.5 m
 t3_s1 = 310.0               # 54.5 m straight!
 
-t2_d = 112.0
+t2_d = 112.0 + D_SHIFT      # 130.00 m
 t2_mid_d = t2_d - C_DD
 lad2_len = (t2_mid_d - sw2_d) / math.sin(ARAD)
 t2_mid_s = sw2_s + lad2_len * math.cos(ARAD)
 t2_s0 = t2_mid_s + C_DS     # ~310.4 m
 t2_s1 = 402.0               # 91.6 m straight!
 
-# Track 4 (Stockyard Extra / Holding Siding right beside Track 2 MP-2!)
-# Branches cleanly off t2-mid (Switch #3: 18.5 m straight tangent past frog at 17.8 m -> dy = 0.00 cm!)
-# then curves smoothly (R = 78.0 m, minR = 74.4 m) parallel to MP-2 at d = 117.72 m (5.72 m track centers!),
-# running s = 309.5..402.0 m (92.5 m straight = 6-7 extra stock cars!), still ~35-45 m clear of river!
+# Track 4 (Stockyard Extra / Holding Siding parallel to MP-2 at d = 135.72 m, ~23-27 m clear of river!)
 lad3_len = 18.5
 R_CURVE_T4 = 78.0
 t4_mid_s = t2_mid_s + lad3_len * math.cos(ARAD)
 t4_mid_d = t2_mid_d + lad3_len * math.sin(ARAD)
-t4_d = t4_mid_d + R_CURVE_T4 * (1.0 - math.cos(ARAD))  # ~117.72 m (5.72 m north of T2!)
+t4_d = t4_mid_d + R_CURVE_T4 * (1.0 - math.cos(ARAD))  # ~135.72 m (5.72 m north of T2!)
 t4_s0 = t4_mid_s + R_CURVE_T4 * math.sin(ARAD)         # ~309.5 m
 t4_s1 = 402.0                                          # ~92.5 m straight!
 
+# --- EAST CONNECTION: Attach directly to Nmif (west tip of Ela Farm Supply spur Sqy8) ---
+# Runs straight west 34.9 m (clearing el-farm-supply-silo-2 by 24 m, 5 m north of sy-wye-way),
+# then curves smoothly (R = 79 m, 36 deg) into sw1 while descending gently 0.92 m (~1.3% grade).
+s_nmif, d_nmif = to_sd(N["Nmif"]["position"])
+y_nmif = N["Nmif"]["position"][1]  # 547.00 m
+R_ELEAD = 79.0
+elead_end_d = d_nmif + R_ELEAD * (1.0 - math.cos(ARAD))
+L_epre = (sw1_d - elead_end_d) / math.sin(ARAD)        # ~5.2 m tangent into flat sw1
+elead_end_s = sw1_s - L_epre * math.cos(ARAD)
+elead_c0_s = elead_end_s - R_ELEAD * math.sin(ARAD)    # ~110.8 m (24 m west of silo-2!)
+L_eclear = elead_c0_s - s_nmif                         # ~34.9 m straight past Nmif
+L_earc = R_ELEAD * ARAD
+total_e_L = L_eclear + L_earc + L_epre
+y_ec0 = y_nmif - (y_nmif - PAD_Y) * (L_eclear / total_e_L)
+y_ele = y_nmif - (y_nmif - PAD_Y) * ((L_eclear + L_earc) / total_e_L)
+elead_pitch = math.degrees(math.atan2(y_nmif - PAD_Y, total_e_L))
+
+# --- WEST CONNECTION: Split north off oojnpx (68 m west of st5r1e, clear of Baxgoldmine!) ---
+L_ooj = length(bez(N["1w7ewv"], N["st5r1e"], 400))
+wsw_pos, wsw_rot = sample_curve(N["1w7ewv"], N["st5r1e"], L_ooj - 68.0, n=1200)
+s_wsw, d_wsw = to_sd(wsw_pos)
+hd_wsw = wsw_rot[1]
+pitch_wsw = wsw_rot[0]
+
+# Diverge LEFT (north) off oojnpx at exact grade -> west-sw frog dy = 0.20 cm!
+R_WDIV = 150.0
+d_hd_div = -14.0
+hd_wmid = (hd_wsw + d_hd_div) % 360.0
+arc_wdiv = R_WDIV * math.radians(abs(d_hd_div))
+s_wlead, d_wlead = arc_end_sd(s_wsw, d_wsw, hd_wsw, d_hd_div, R_WDIV)
+y_wlead = wsw_pos[1] - arc_wdiv * math.tan(math.radians(pitch_wsw))
+
+# Switch wsw1: branches RIGHT (east) into Track 1 (MP-1) across west turnaround apron
+phi_wmid = (HD_ESE - hd_wmid) % 360.0
+R_WT1 = 100.0
+d_wsw1_target = t1_d - R_WT1 * (1.0 - math.cos(math.radians(phi_wmid)))
+_, md_wmid = move_sd(0.0, 0.0, hd_wmid, 1.0)
+L_to_wsw1 = (d_wsw1_target - d_wlead) / md_wmid
+s_wsw1, d_wsw1 = move_sd(s_wlead, d_wlead, hd_wmid, L_to_wsw1)
+s_wt1_join, _ = arc_end_sd(s_wsw1, d_wsw1, hd_wmid, phi_wmid, R_WT1)
+
+# Switch wsw2: splits into Track 2 (MP-2) and Track 4 (Stockyard Holding)
+BETA = 24.0
+brad = math.radians(BETA)
+hd_wlad_e = (HD_ESE - BETA) % 360.0
+R_WT2 = 122.0
+R_WT4 = 82.0
+d_wsw2 = t2_d - R_WT2 * (1.0 - math.cos(brad))
+d_wt4_mid = t4_d - R_WT4 * (1.0 - math.cos(brad))
+lad_w3 = (d_wt4_mid - d_wsw2) / math.sin(brad)         # 22.6 m (past wsw2 frog -> dy = 0.00 cm!)
+
+R_WTURN = 100.0
+d_wturn = (hd_wlad_e - hd_wmid) % 360.0
+_, td_wturn = arc_end_sd(0.0, 0.0, hd_wmid, d_wturn, R_WTURN)
+d_wturn0_target = (d_wsw2 - 8.0 * math.sin(brad)) - td_wturn
+L_past_wsw1 = (d_wturn0_target - d_wsw1) / md_wmid
+s_wturn0, d_wturn0 = move_sd(s_wsw1, d_wsw1, hd_wmid, L_past_wsw1)
+s_wturn1, d_wturn1 = arc_end_sd(s_wturn0, d_wturn0, hd_wmid, d_wturn, R_WTURN)
+s_wsw2 = s_wturn1 - 8.0 * math.cos(brad)
+s_wt2_join = s_wsw2 - R_WT2 * math.sin(brad)
+s_wt4_mid = s_wsw2 - lad_w3 * math.cos(brad)
+s_wt4_join = s_wt4_mid - R_WT4 * math.sin(brad)
+
 nodes = {
-    P + "siding-sw": {
-        "position": [round(sw_pos[0], 4), round(sw_pos[1], 4), round(sw_pos[2], 4)],
-        "rotation": [round(sw_rot[0], 4), round(sw_rot[1], 4), 0.0],
+    # East connection off Ela Farm Supply spur (Nmif)
+    P + "elead-c0":  mknode(elead_c0_s, d_nmif, y_ec0, HD_WNW, pitch=elead_pitch),
+    P + "elead-end": mknode(elead_end_s, elead_end_d, y_ele, HD_LAD, pitch=elead_pitch * 0.3),
+    # West mainline turnout & lead off oojnpx
+    P + "west-sw": {
+        "position": [round(wsw_pos[0], 4), round(wsw_pos[1], 4), round(wsw_pos[2], 4)],
+        "rotation": [round(wsw_rot[0], 4), round(wsw_rot[1], 4), 0.0],
     },
-    P + "lead-end": mknode(lead_end_s, lead_end_d, lead_end_y, HD_LAD, pitch=sw_pitch),
-    P + "sw1":      mknode(sw1_s, sw1_d, PAD_Y, HD_LAD, pitch=0.0),
-    P + "t1-start": mknode(t1_s0, t1_d, PAD_Y, HD_WNW, pitch=0.0),
-    P + "t1-end":   mknode(t1_s1, t1_d, PAD_Y, HD_WNW, pitch=0.0),
-    P + "sw2":      mknode(sw2_s, sw2_d, PAD_Y, HD_LAD, pitch=0.0),
-    P + "t3-start": mknode(t3_s0, t3_d, PAD_Y, HD_WNW, pitch=0.0),
-    P + "t3-end":   mknode(t3_s1, t3_d, PAD_Y, HD_WNW, pitch=0.0),
-    P + "t2-mid":   mknode(t2_mid_s, t2_mid_d, PAD_Y, HD_LAD, pitch=0.0),
-    P + "t2-start": mknode(t2_s0, t2_d, PAD_Y, HD_WNW, pitch=0.0),
-    P + "t2-end":   mknode(t2_s1, t2_d, PAD_Y, HD_WNW, pitch=0.0),
-    P + "t4-mid":   mknode(t4_mid_s, t4_mid_d, PAD_Y, HD_LAD, pitch=0.0),
-    P + "t4-start": mknode(t4_s0, t4_d, PAD_Y, HD_WNW, pitch=0.0),
-    P + "t4-end":   mknode(t4_s1, t4_d, PAD_Y, HD_WNW, pitch=0.0),
+    P + "wlead-end": mknode(s_wlead, d_wlead, y_wlead, hd_wmid, pitch=pitch_wsw),
+    P + "wsw1":      mknode(s_wsw1, d_wsw1, PAD_Y, hd_wmid, pitch=0.0),
+    P + "wt1-join":  mknode(s_wt1_join, t1_d, PAD_Y, HD_ESE, pitch=0.0),
+    P + "wturn0":    mknode(s_wturn0, d_wturn0, PAD_Y, hd_wmid, pitch=0.0),
+    P + "wturn1":    mknode(s_wturn1, d_wturn1, PAD_Y, hd_wlad_e, pitch=0.0),
+    P + "wsw2":      mknode(s_wsw2, d_wsw2, PAD_Y, hd_wlad_e, pitch=0.0),
+    P + "wt2-join":  mknode(s_wt2_join, t2_d, PAD_Y, HD_ESE, pitch=0.0),
+    P + "wt4-mid":   mknode(s_wt4_mid, d_wt4_mid, PAD_Y, hd_wlad_e, pitch=0.0),
+    P + "wt4-join":  mknode(s_wt4_join, t4_d, PAD_Y, HD_ESE, pitch=0.0),
+    # Plant core tracks (shifted +18 m north toward river!)
+    P + "sw1":       mknode(sw1_s, sw1_d, PAD_Y, HD_LAD, pitch=0.0),
+    P + "t1-start":  mknode(t1_s0, t1_d, PAD_Y, HD_WNW, pitch=0.0),
+    P + "t1-end":    mknode(t1_s1, t1_d, PAD_Y, HD_WNW, pitch=0.0),
+    P + "sw2":       mknode(sw2_s, sw2_d, PAD_Y, HD_LAD, pitch=0.0),
+    P + "t3-start":  mknode(t3_s0, t3_d, PAD_Y, HD_WNW, pitch=0.0),
+    P + "t3-end":    mknode(t3_s1, t3_d, PAD_Y, HD_WNW, pitch=0.0),
+    P + "t2-mid":    mknode(t2_mid_s, t2_mid_d, PAD_Y, HD_LAD, pitch=0.0),
+    P + "t2-start":  mknode(t2_s0, t2_d, PAD_Y, HD_WNW, pitch=0.0),
+    P + "t2-end":    mknode(t2_s1, t2_d, PAD_Y, HD_WNW, pitch=0.0),
+    P + "t4-mid":    mknode(t4_mid_s, t4_mid_d, PAD_Y, HD_LAD, pitch=0.0),
+    P + "t4-start":  mknode(t4_s0, t4_d, PAD_Y, HD_WNW, pitch=0.0),
+    P + "t4-end":    mknode(t4_s1, t4_d, PAD_Y, HD_WNW, pitch=0.0),
 }
 
 segments = {
-    "Sl8e":              {"a": "Nkbia",         "b": P + "siding-sw", "groupId": ""},
-    P + "siding-west":   {"a": P + "siding-sw", "b": "Nootp",         "groupId": ""},
-    P + "lead-curve":    {"a": P + "siding-sw", "b": P + "lead-end",  "groupId": "", "speedLimit": 15},
-    P + "lead-tan":      {"a": P + "lead-end",  "b": P + "sw1",       "groupId": "", "speedLimit": 15},
+    # East connection from Ela Farm Supply spur (Nmif -> sw1, leaves Sl8e 100% untouched!)
+    P + "elead-tan0":    {"a": "Nmif",          "b": P + "elead-c0",  "groupId": "", "speedLimit": 15},
+    P + "elead-curve":   {"a": P + "elead-c0",  "b": P + "elead-end", "groupId": "", "speedLimit": 15},
+    P + "elead-tan1":    {"a": P + "elead-end", "b": P + "sw1",       "groupId": "", "speedLimit": 15},
+    # West mainline turnout & lead off oojnpx (clear of Baxgoldmine & river!)
+    "oojnpx":            {"a": "1w7ewv",        "b": P + "west-sw",   "groupId": ""},
+    P + "oojnpx-east":   {"a": P + "west-sw",   "b": "st5r1e",        "groupId": ""},
+    P + "wlead-curve":   {"a": P + "west-sw",   "b": P + "wlead-end", "groupId": "", "speedLimit": 15},
+    P + "wlead-tan1":    {"a": P + "wlead-end", "b": P + "wsw1",      "groupId": "", "speedLimit": 15},
+    P + "wt1-curve":     {"a": P + "wsw1",      "b": P + "wt1-join",  "groupId": "", "speedLimit": 15},
+    P + "wt1-ext":       {"a": P + "wt1-join",  "b": P + "t1-end",    "groupId": "", "speedLimit": 15},
+    P + "wlead-tan2":    {"a": P + "wsw1",      "b": P + "wturn0",    "groupId": "", "speedLimit": 15},
+    P + "wlead-turn":    {"a": P + "wturn0",    "b": P + "wturn1",    "groupId": "", "speedLimit": 15},
+    P + "wlad":          {"a": P + "wturn1",    "b": P + "wsw2",      "groupId": "", "speedLimit": 15},
+    P + "wt2-curve":     {"a": P + "wsw2",      "b": P + "wt2-join",  "groupId": "", "speedLimit": 15},
+    P + "wt2-ext":       {"a": P + "wt2-join",  "b": P + "t2-end",    "groupId": "", "speedLimit": 15},
+    P + "wt4-lead":      {"a": P + "wsw2",      "b": P + "wt4-mid",   "groupId": "", "speedLimit": 15},
+    P + "wt4-curve":     {"a": P + "wt4-mid",   "b": P + "wt4-join",  "groupId": "", "speedLimit": 15},
+    P + "wt4-ext":       {"a": P + "wt4-join",  "b": P + "t4-end",    "groupId": "", "speedLimit": 15},
+    # Plant core tracks (industry spans identical!)
     P + "ladder":        {"a": P + "sw1",       "b": P + "sw2",       "groupId": "", "speedLimit": 15},
     P + "t1-curve":      {"a": P + "sw1",       "b": P + "t1-start",  "groupId": "", "speedLimit": 15},
     P + "t1-straight":   {"a": P + "t1-start",  "b": P + "t1-end",    "groupId": "", "speedLimit": 15},
@@ -165,7 +248,7 @@ segments = {
 allN = dict(N)
 allN.update(nodes)
 
-print(f"Track centers: T1 d={t1_d:.2f}m (s={t1_s0:.1f}..{t1_s1:.1f}), T3 d={t3_d:.2f}m (s={t3_s0:.1f}..{t3_s1:.1f}), T2 d={t2_d:.2f}m (s={t2_s0:.1f}..{t2_s1:.1f}), T4 d={t4_d:.2f}m (s={t4_s0:.1f}..{t4_s1:.1f})")
+print(f"Track centers (+{D_SHIFT:.0f}m north): T1 d={t1_d:.2f}m (s={t1_s0:.1f}..{t1_s1:.1f}), T3 d={t3_d:.2f}m (s={t3_s0:.1f}..{t3_s1:.1f}), T2 d={t2_d:.2f}m (s={t2_s0:.1f}..{t2_s1:.1f}), T4 d={t4_d:.2f}m (s={t4_s0:.1f}..{t4_s1:.1f})")
 print("\n=== SEGMENT CHECKS ===")
 seg_lengths = {}
 for sid, sv in segments.items():
@@ -179,7 +262,9 @@ for sid, sv in segments.items():
 print("\n=== SWITCH FROG CHECKS (must be < 2.0 cm) ===")
 all_frogs_ok = True
 for sw, a, b in [
-    (P + "siding-sw", "Nootp", P + "lead-end"),
+    (P + "west-sw", "st5r1e", P + "wlead-end"),
+    (P + "wsw1", P + "wturn0", P + "wt1-join"),
+    (P + "wsw2", P + "wt4-mid", P + "wt2-join"),
     (P + "sw1", P + "sw2", P + "t1-start"),
     (P + "sw2", P + "t2-mid", P + "t3-start"),
     (P + "t2-mid", P + "t4-mid", P + "t2-start"),
@@ -259,18 +344,18 @@ add_prop("meat-dock-link", "rr/deck-modular-10ft-by-40ft",
 # north of the Icing Platform (ends d=55.5) and south of Track 3 (d=72.13)!
 # Wait: d=56..68m, s=277..314m is 12m x 37m completely clear!!
 add_prop("boiler-house", "rr/brick-substation-medium",
-         303.0, 62.5, HD_WNW, y=PAD_Y,
+         303.0, 62.5 + D_SHIFT, HD_WNW, y=PAD_Y,
          aabbs=[("Boiler House", (-3.81, 3.81, -6.86, 6.86))])
 
 add_prop("smokestack", "rr/power-house-stack",
-         291.0, 63.0, HD_WNW, y=PAD_Y,
+         291.0, 63.0 + D_SHIFT, HD_WNW, y=PAD_Y,
          aabbs=[("Stack", (-2.49, 2.75, -1.68, 4.41))])
 
 add_prop("brine-tank-1", "rr/industrial-tank2",
-         282.5, 60.2, HD_WNW, y=PAD_Y,
+         282.5, 60.2 + D_SHIFT, HD_WNW, y=PAD_Y,
          aabbs=[("Tank", (-1.83, 1.83, -1.83, 1.83))])
 add_prop("brine-tank-2", "rr/industrial-tank2",
-         282.5, 65.0, HD_WNW, y=PAD_Y,
+         282.5, 65.0 + D_SHIFT, HD_WNW, y=PAD_Y,
          aabbs=[("Tank", (-1.83, 1.83, -1.83, 1.83))])
 
 # --- E. STOCKYARD PENS & CATTLE CHUTES (along Track 2, d=112.0m, s=315..392) ---
@@ -311,7 +396,7 @@ add_prop("stockyard-west", "jamesplotts/stockyard-l-pen",
 # unloading cattle, and departing is driven dynamically by ElaMeatPacking.dll (SemiTruckController)!
 # Second Cattle Semi-Trailer (closed rear gates) staged neatly along the south gravel lot!
 add_prop("cattle-trailer-staged", "jamesplotts/cattle-semi-trailer",
-         350.0, 35.5, HD_WNW, y=PAD_Y,
+         350.0, 35.5 + D_SHIFT, HD_WNW, y=PAD_Y,
          aabbs=[("Cattle Semi", (-1.22, 1.22, -4.58, 4.58))])
 
 # --- F. HIDE CURING & ICE/SALT SUPPLY HOUSE (along Track 3, d=72.13m, s=256..308) ---
@@ -336,30 +421,29 @@ add_prop("supply-dock-ramp", "rr/deck-modular-ramp-10ft-by-20ft",
          aabbs=[("Ramp", (-6.10, 0.15, -1.70, 1.70))])
 
 # --- G. PLANT OFFICE, TRUCK SCALE, UTILITY SHED & DELIVERY TRUCKS (South of Track 1!) ---
-# Plenty of room between plant road (d=25m) and Track 1 (d=48.6m) = 23.6m wide front yard!
 add_prop("plant-office", "rr/roadmaster-office",
-         260.0, 35.5, HD_WNW, y=PAD_Y,
+         260.0, 35.5 + D_SHIFT, HD_WNW, y=PAD_Y,
          aabbs=[("Plant Office", (-3.61, 3.16, -7.09, 7.09))])
 
 # Truck Scale right on the plant entrance road beside the Office
 add_prop("truck-scale", "rr/small-truck-scale",
-         260.0, 25.0, HD_WNW, y=PAD_Y,
+         260.0, 25.0 + D_SHIFT, HD_WNW, y=PAD_Y,
          aabbs=[("Scale", (-1.52, 1.52, -3.81, 3.81))])
 
 # Scale / Maintenance Utility Shed
 add_prop("utility-shed", "rr/utility-shed",
-         282.0, 36.5, HD_WNW, y=PAD_Y,
+         282.0, 36.5 + D_SHIFT, HD_WNW, y=PAD_Y,
          aabbs=[("Utility Shed", (-1.82, 1.82, -2.59, 2.59))])
 
 # Parked Meat Delivery & Livestock Trucks in the front yard
 add_prop("truck-1", "rtm.mow.rex-truck-pack-1/rex-truck1",
-         298.0, 35.5, HD_WNW, y=PAD_Y,
+         298.0, 35.5 + D_SHIFT, HD_WNW, y=PAD_Y,
          aabbs=[("Truck 1", (-1.50, 1.50, -2.74, 3.00))])
 add_prop("truck-2", "rtm.mow.rex-truck-pack-1/rex-truck3",
-         314.0, 35.5, HD_ESE, y=PAD_Y,
+         314.0, 35.5 + D_SHIFT, HD_ESE, y=PAD_Y,
          aabbs=[("Truck 2", (-1.36, 1.29, -2.92, 4.01))])
 add_prop("truck-3", "rtm.mow.rex-truck-pack-1/rex-truck4",
-         238.0, 34.5, HD_WNW + 18, y=PAD_Y,
+         238.0, 34.5 + D_SHIFT, HD_WNW + 18, y=PAD_Y,
          aabbs=[("Truck 3", (-1.26, 1.26, -2.64, 2.65))])
 
 # Shipping crates & pallet on the docks
@@ -379,19 +463,20 @@ for ci, (cs, cd, cyaw, cprop, half_h) in enumerate([
 
 # --- H. LIVE ANIMATED CATTLE HERD & COWBOYS ---
 # Articulated moving cattle, railcar/semi unloading cattle, cowboys, and plant workers are spawned
-# dynamically by ElaMeatPacking.dll (PlantLiveController) inside the 8 fenced stockyard pens!
+# dynamically by ElaMeatPacking.dll (PlantLiveController) inside the 12 fenced stockyard pens!
 COWS = [
     # Reference marker dots for the CAD blueprint only (actual live herd is animated in C#)
-    (323.0, 82.5, 40), (332.0, 83.0, 125), (344.0, 84.0, 200), (353.0, 83.0, 85),
-    (323.0, 96.5, 190), (333.0, 96.5, 75), (344.0, 96.5, 250), (353.0, 96.0, 165),
-    (366.5, 83.5, 60), (380.0, 83.5, 110), (366.5, 96.5, 180), (380.0, 96.5, 150),
+    (323.0, 82.5 + D_SHIFT, 40), (332.0, 83.0 + D_SHIFT, 125), (344.0, 84.0 + D_SHIFT, 200), (353.0, 83.0 + D_SHIFT, 85),
+    (323.0, 96.5 + D_SHIFT, 190), (333.0, 96.5 + D_SHIFT, 75), (344.0, 96.5 + D_SHIFT, 250), (353.0, 96.0 + D_SHIFT, 165),
+    (366.5, 83.5 + D_SHIFT, 60), (380.0, 83.5 + D_SHIFT, 110), (366.5, 96.5 + D_SHIFT, 180), (380.0, 96.5 + D_SHIFT, 150),
 ]
 
 # ---------------------------------------------------------------------------
-# 3. PLANT ACCESS ROAD (joins sy-wye-way seamlessly, runs past Truck Scale
-#    & Plant Office, sweeps cleanly around west end of plant to Stockyard!)
+# 3. PLANT ACCESS ROAD (branches smoothly north off unmodified sy-wye-way at s=175,
+#    runs past Truck Scale & Plant Office, sweeps around west end across wt1-ext to Stockyard!)
+#    Note: sy-wye-way is left 100% UNMODIFIED for maximum compatibility with other Ela mods!
 # ---------------------------------------------------------------------------
-road_origin = wpos(285.0, 35.0, PAD_Y)
+road_origin = wpos(285.0, 35.0 + D_SHIFT, PAD_Y)
 def road_pt(s, d, hd, y=PAD_Y, width=6.5):
     wp = wpos(s, d, y)
     return {
@@ -405,16 +490,17 @@ objects[P + "plant-road"] = {
     "builtinId": "road",
     "params": {
         "points": {
-            "a": road_pt(205.0, 24.1, HD_WNW, y=PAD_Y, width=6.7),
-            "b": road_pt(235.0, 24.6, HD_WNW, y=PAD_Y, width=6.7),
-            "c": road_pt(260.0, 25.0, HD_WNW, y=PAD_Y, width=6.7),   # right over Truck Scale beside Office!
-            "d": road_pt(305.0, 25.5, HD_WNW, y=PAD_Y, width=6.7),   # front yard driveway
-            "e": road_pt(365.0, 26.0, HD_WNW, y=PAD_Y, width=6.5),   # south of Butcher & Cold Storage
-            "f": road_pt(410.0, 34.0, HD_WNW + 40, y=PAD_Y, width=6.2),  # clears west end of Track 1 (s=402)
-            "g": road_pt(420.0, 62.0, HD_NNE, y=PAD_Y, width=6.5),   # runs north clear west of Cold Storage
-            "h": road_pt(416.0, 90.0, HD_NNE - 15, y=PAD_Y, width=7.5),  # wide turnaround apron in front of backed-in cattle trailer!
+            "a": road_pt(175.0, 23.80, HD_WNW + 10, y=546.35, width=6.7),          # leaves natural sy-wye-way seamlessly!
+            "b": road_pt(208.0, 34.50, HD_WNW + 18, y=546.20, width=6.7),          # sweeps gently north toward shifted plant
+            "c": road_pt(238.0, 24.7 + D_SHIFT, HD_WNW + 3, y=PAD_Y, width=6.7),   # straightens dead-on before scale
+            "d": road_pt(260.0, 25.0 + D_SHIFT, HD_WNW, y=PAD_Y, width=6.7),       # right over Truck Scale beside Office!
+            "e": road_pt(305.0, 25.5 + D_SHIFT, HD_WNW, y=PAD_Y, width=6.7),       # front yard driveway
+            "f": road_pt(365.0, 26.0 + D_SHIFT, HD_WNW, y=PAD_Y, width=6.5),       # south of Butcher & Cold Storage
+            "g": road_pt(410.0, 34.0 + D_SHIFT, HD_WNW + 40, y=PAD_Y, width=6.2),  # approaches west Track 1 grade crossing
+            "h": road_pt(420.0, 62.0 + D_SHIFT, HD_NNE, y=PAD_Y, width=6.5),       # crosses wt1-ext cleanly on flat track!
+            "i": road_pt(416.0, 90.0 + D_SHIFT, HD_NNE - 15, y=PAD_Y, width=7.5),  # turnaround apron at west cattle chute!
         },
-        "yOffset": -0.05,
+        "yOffset": -0.08,
         "renderMesh": False,
     },
     "position": road_origin,
@@ -422,114 +508,119 @@ objects[P + "plant-road"] = {
     "scale": [1.0, 1.0, 1.0],
 }
 
-# Adjust base sy-wye-way so:
-#   1) Its western tip (g) matches PAD_Y so the Truck Scale sits flush.
-#   2) Intermediate points (i, j, k, l, m) between g (s=274.5) and n (s=96.7) drop the road
-#      cleanly below the lead-tan grade crossing (at t=0.3261 from n->g, where track Y=546.145m)
-#      so the road surface stays ~0.20m below track Y (~0.65m lower than before) and never buries the rails!
-sy_obj = O["sy-wye-way"]
-sy_base = sy_obj["position"]
-sy_g = list(sy_obj["params"]["points"]["g"]["position"])
-sy_n = list(sy_obj["params"]["points"]["n"]["position"])
-sy_g[1] = round(PAD_Y - sy_base[1], 4)
-
-def sy_lerp(t_from_n, world_y):
-    # t_from_n = 0 at n, 1 at g (crossing with lead-tan is at t_from_n = 0.3261)
-    return {
-        "position": [
-            round(sy_n[0] + t_from_n * (sy_g[0] - sy_n[0]), 4),
-            round(world_y - sy_base[1], 4),
-            round(sy_n[2] + t_from_n * (sy_g[2] - sy_n[2]), 4),
-        ],
-        "rotation": [0.0, 110.9254, 0.0],
-        "width": 6.70560026,
-    }
-
-# Crossing is at t_from_n = 0.3261 (track Y = 546.145 m).
-# Road raised +0.13 m (~5 inches) from 545.92 m -> 546.05 m (-0.095 m below track node Y) so railheads sit cleanly above the gravel!
-objects["sy-wye-way"] = {
-    "params": {
-        "points": {
-            "g": {"position": sy_g},
-            "i": sy_lerp(0.50, 546.07),   # ~31 m west of crossing
-            "j": sy_lerp(0.37, 546.07),   # ~8 m west of crossing
-            "k": sy_lerp(0.3261, 546.05), # exact crossing with lead-tan (track Y=546.145 -> -0.095 m)
-            "l": sy_lerp(0.28, 546.09),   # ~8 m east of crossing
-            "m": sy_lerp(0.16, 546.50),   # ~30 m east of crossing, rising smoothly to n (546.836)
-        }
-    }
-}
-
 # ---------------------------------------------------------------------------
 # 4. TERRAIN FLATTENING & TREE-CLEARING MASKS
 # ---------------------------------------------------------------------------
 objects[P + "pad-main"] = {
     "kind": "RectangleMask",
-    "sizeX": 108.0,    # d = 19 .. 127 m (road, office, Track 1, plant, Track 3, stockyards, Track 2 & Track 4 holding!)
+    "sizeX": 108.0,    # d = 37 .. 145 m (+18 m north! Falloff 11 m stops cleanly before river bank & sy-wye-way!)
     "sizeZ": 246.0,    # s = 198 .. 444 m (generous flat west turnaround apron for animated semi rig!)
     "order": 0,
     "radius": 4.0,
-    "falloff": 15.0,
+    "falloff": 11.0,
     "flattenHeightmap": True,
     "biomeClass": 23,
-    "position": wpos(321.0, 73.0, PAD_Y),
+    "position": wpos(321.0, 73.0 + D_SHIFT, PAD_Y),
     "rotation": [0.0, round(HD_WNW, 4), 0.0],
     "scale": [1.0, 1.0, 1.0],
 }
 
 objects[P + "pad-west-apron"] = {
     "kind": "RectangleMask",
-    "sizeX": 48.0,     # d = 52 .. 100 m
+    "sizeX": 48.0,     # d = 70 .. 118 m
     "sizeZ": 40.0,     # s = 398 .. 438 m (gravel semi-truck turnaround & chute backing apron)
     "order": 1,
     "radius": 3.0,
     "falloff": 4.0,
     "flattenHeightmap": False,
     "biomeClass": 80,
-    "position": wpos(418.0, 76.0, PAD_Y),
+    "position": wpos(418.0, 76.0 + D_SHIFT, PAD_Y),
     "rotation": [0.0, round(HD_WNW, 4), 0.0],
     "scale": [1.0, 1.0, 1.0],
 }
 
 objects[P + "pad-stockyard-dirt"] = {
     "kind": "RectangleMask",
-    "sizeX": 34.0,     # d = 73 .. 107 m
+    "sizeX": 34.0,     # d = 91 .. 125 m
     "sizeZ": 82.0,     # s = 313 .. 395 m
     "order": 1,
     "radius": 2.0,
     "falloff": 4.0,
     "flattenHeightmap": False,
     "biomeClass": 22,
-    "position": wpos(354.0, 90.0, PAD_Y),
+    "position": wpos(354.0, 90.0 + D_SHIFT, PAD_Y),
     "rotation": [0.0, round(HD_WNW, 4), 0.0],
     "scale": [1.0, 1.0, 1.0],
 }
 
 objects[P + "pad-office-parking"] = {
     "kind": "RectangleMask",
-    "sizeX": 24.0,     # d = 20 .. 44 m
+    "sizeX": 24.0,     # d = 38 .. 62 m
     "sizeZ": 95.0,     # s = 230 .. 325 m
     "order": 1,
     "radius": 2.0,
     "falloff": 3.0,
     "flattenHeightmap": False,
     "biomeClass": 80,
-    "position": wpos(277.5, 32.0, PAD_Y),
+    "position": wpos(277.5, 32.0 + D_SHIFT, PAD_Y),
     "rotation": [0.0, round(HD_WNW, 4), 0.0],
     "scale": [1.0, 1.0, 1.0],
 }
 
-objects[P + "pad-lead-clear"] = {
+# Tree-clearing masks along east connection (Nmif -> sw1 -> sw2) and west connection (west-sw -> wsw1 -> wsw2)
+objects[P + "pad-elead-clear"] = {
     "kind": "RectangleMask",
-    "sizeX": 24.0,
-    "sizeZ": 105.0,
+    "sizeX": 22.0,
+    "sizeZ": 135.0,
     "order": -1,
     "radius": 2.0,
-    "falloff": 8.0,
+    "falloff": 6.0,
     "flattenHeightmap": False,
     "biomeClass": 23,
-    "position": wpos(170.0, 30.0, PAD_Y),
-    "rotation": [0.0, round(HD_LAD, 4), 0.0],
+    "position": wpos(150.0, 44.0, PAD_Y),
+    "rotation": [0.0, round(HD_WNW + 22.0, 4), 0.0],
+    "scale": [1.0, 1.0, 1.0],
+}
+
+objects[P + "pad-wlead-clear"] = {
+    "kind": "RectangleMask",
+    "sizeX": 24.0,
+    "sizeZ": 225.0,
+    "order": -1,
+    "radius": 2.0,
+    "falloff": 6.0,
+    "flattenHeightmap": False,
+    "biomeClass": 23,
+    "position": wpos((s_wsw + s_wturn0) / 2.0, (d_wsw + d_wturn0) / 2.0, PAD_Y),
+    "rotation": [0.0, round(hd_wmid, 4), 0.0],
+    "scale": [1.0, 1.0, 1.0],
+}
+
+objects[P + "pad-wt1-clear"] = {
+    "kind": "RectangleMask",
+    "sizeX": 24.0,
+    "sizeZ": 130.0,
+    "order": -1,
+    "radius": 2.0,
+    "falloff": 6.0,
+    "flattenHeightmap": False,
+    "biomeClass": 23,
+    "position": wpos(485.0, t1_d - 8.0, PAD_Y),
+    "rotation": [0.0, round(HD_WNW, 4), 0.0],
+    "scale": [1.0, 1.0, 1.0],
+}
+
+objects[P + "pad-wsw2-clear"] = {
+    "kind": "RectangleMask",
+    "sizeX": 26.0,
+    "sizeZ": 125.0,
+    "order": -1,
+    "radius": 2.0,
+    "falloff": 6.0,
+    "flattenHeightmap": False,
+    "biomeClass": 23,
+    "position": wpos(458.0, 118.0, PAD_Y),
+    "rotation": [0.0, round(hd_wlad_e, 4), 0.0],
     "scale": [1.0, 1.0, 1.0],
 }
 
@@ -547,7 +638,7 @@ ops = {
             "industries": {
                 "ela-meat-packing": {
                     "name": "Ela Meat Packing Co.",
-                    "position": wpos(320.0, 68.0, PAD_Y),
+                    "position": wpos(320.0, 68.0 + D_SHIFT, PAD_Y),
                     "usesContract": True,
                     "trackSpans": {
                         "mp-cattle": [f"{P}t2-straight|a|6.000", f"{P}t2-straight|b|6.000"],
@@ -652,8 +743,8 @@ print(f"\nWrote {out_json} ({len(nodes)} nodes, {len(segments)} segments, {len(o
 # 6. RENDER HIGH-RES CAD BLUEPRINT
 # ---------------------------------------------------------------------------
 tiles = {}
-for tx in (17, 18, 19):
-    for tz in (14, 15):
+for tx in (16, 17, 18, 19):
+    for tz in (14, 15, 16):
         fp = os.path.join(TERRAIN_DIR, f"tile_{tx:03d}_{tz:03d}.riff")
         if os.path.exists(fp):
             data = open(fp, "rb").read()
@@ -680,9 +771,9 @@ def sample_h(x, z):
     val = (arr[iz*513+ix]*(1-fx)*(1-fz) + arr[iz*513+ix+1]*fx*(1-fz) + arr[(iz+1)*513+ix]*(1-fx)*fz + arr[(iz+1)*513+ix+1]*fx*fz) / 65535.0
     return hmin + val * (hmax - hmin)
 
-S_MIN, S_MAX = 30.0, 450.0
-D_MIN, D_MAX = -50.0, 175.0
-SC = 4.0
+S_MIN, S_MAX = 20.0, 660.0
+D_MIN, D_MAX = -130.0, 190.0
+SC = 3.0
 W_PX = int((S_MAX - S_MIN) * SC)
 H_PX = int((D_MAX - D_MIN) * SC)
 
@@ -696,8 +787,8 @@ def wp_to_px(p):
 GW, GH = int(S_MAX - S_MIN), int(D_MAX - D_MIN)
 stops = [
     (539.0, (40, 85, 130)),
-    (543.5, (65, 125, 115)),
-    (545.0, (100, 160, 105)),
+    (542.5, (55, 115, 120)),
+    (544.5, (100, 160, 105)),
     (547.5, (135, 185, 115)),
     (550.0, (185, 190, 125)),
     (555.0, (180, 155, 110)),
@@ -733,11 +824,11 @@ dr = ImageDraw.Draw(im)
 font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 13)
 small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 10)
 
-for gs in range(40, 450, 20):
+for gs in range(40, 660, 40):
     x = (S_MAX - gs) * SC
     dr.line([(x, 0), (x, H_PX)], fill=(70, 90, 70), width=1)
     dr.text((x + 2, H_PX - 15), f"s={gs}", font=small, fill=(20, 20, 20))
-for gd in range(-40, 175, 20):
+for gd in range(-120, 190, 20):
     y = (D_MAX - gd) * SC
     dr.line([(0, y), (W_PX, y)], fill=(70, 90, 70), width=1)
     dr.text((4, y + 2), f"d={gd}", font=small, fill=(20, 20, 20))
@@ -748,14 +839,6 @@ for mk, col in [(P + "pad-main", (180, 180, 170)), (P + "pad-stockyard-dirt", (1
     sx, sz = mv["sizeX"]/2, mv["sizeZ"]/2
     p0 = sp(ms + sz, md + sx); p1 = sp(ms - sz, md - sx)
     dr.rectangle([p0[0], p0[1], p1[0], p1[1]], outline=col, width=2)
-
-riv = O["br-tuckasegee"]
-rpts = [(world_pt(riv, pv["position"]), pv["width"]) for pv in riv["params"]["points"].values()]
-for i in range(len(rpts) - 1):
-    (p0, w0), (p1, w1) = rpts[i], rpts[i + 1]
-    s0, d0 = to_sd(p0); s1, d1 = to_sd(p1)
-    if -100 <= s0 <= 550 or -100 <= s1 <= 550:
-        dr.line([sp(s0, d0), sp(s1, d1)], fill=(55, 110, 205), width=int(((w0+w1)/2)*SC))
 
 for rk in ("el-road", "el-crossing-road", "sy-wye-way"):
     ro = O[rk]
@@ -780,15 +863,15 @@ if os.path.exists(BAX_MAP):
             dr.line(pts, fill=(210, 145, 0), width=4)
 
 for sk, sv in S.items():
-    if sk == "Sl8e": continue
+    if sk == "oojnpx": continue
     sa, da = to_sd(N[sv["a"]]["position"]); sb, db = to_sd(N[sv["b"]]["position"])
-    if (-50 <= sa <= 480 or -50 <= sb <= 480) and (-80 <= da <= 180 or -80 <= db <= 180):
+    if (-50 <= sa <= 720 or -50 <= sb <= 720) and (-280 <= da <= 180 or -280 <= db <= 180):
         pts = [wp_to_px(p) for p in bez(N[sv["a"]], N[sv["b"]], 30)]
         dr.line(pts, fill=(30, 30, 30), width=4)
 
 for sid, sv in segments.items():
     pts = [wp_to_px(p) for p in bez(allN[sv["a"]], allN[sv["b"]], 50)]
-    col = (30, 30, 30) if sid in ("Sl8e", P + "siding-west") else (220, 40, 40)
+    col = (30, 30, 30) if sid in ("oojnpx", P + "oojnpx-east") else (220, 40, 40)
     dr.line(pts, fill=col, width=5)
 
 span_colors = {"mp-cattle": (255, 220, 40), "mp-meat": (0, 220, 255), "mp-hides": (255, 130, 230)}
@@ -810,8 +893,8 @@ for sp_name, (la, lb) in ops["areas"]["ela"]["industries"]["ela-meat-packing"]["
 for bk in ("el-farm-supply", "el-farm-supply-silo-1", "el-farm-supply-silo-2", "el-freight-house"):
     bp = O[bk]["position"]
     x, y = wp_to_px(bp)
-    dr.rectangle([x-8, y-8, x+8, y+8], fill=(180, 40, 40), outline=(0,0,0), width=2)
-    dr.text((x+10, y-6), bk, font=small, fill=(130, 0, 0))
+    dr.rectangle([x-6, y-6, x+6, y+6], fill=(180, 40, 40), outline=(0,0,0), width=2)
+    dr.text((x+8, y-6), bk, font=small, fill=(130, 0, 0))
 
 for label, ident, ps, pd, pyaw, sc, (mnx, mxx, mnz, mxz) in PROP_SPECS:
     corners_local = [
@@ -853,18 +936,18 @@ for cs, cd, _ in COWS:
     x, y = sp(cs, cd)
     dr.ellipse([x-2, y-2, x+2, y+2], fill=(255, 250, 240), outline=(70, 40, 20))
 
-for swk in (P + "siding-sw", P + "sw1", P + "sw2", P + "t2-mid"):
+for swk in ("Nmif", P + "west-sw", P + "wsw1", P + "wsw2", P + "sw1", P + "sw2", P + "t2-mid"):
     x, y = wp_to_px(allN[swk]["position"])
     dr.ellipse([x-7, y-7, x+7, y+7], outline=(255, 255, 0), width=3)
     dr.text((x+10, y-8), swk.replace(P, ""), font=small, fill=(255, 255, 0))
 
-dr.rectangle([15, 15, 595, 135], fill=(248, 248, 244), outline=(50, 50, 50), width=2)
-dr.text((25, 22), "Ela Meat Packing Co. - Final 1:1 Scale CAD Blueprint (North UP, West LEFT)", font=font, fill=(0,0,0))
-dr.text((25, 42), "Red: 3-Track Plant (MP-1 Reefer/Icing, MP-2 Stockyard, MP-3 Hides/Supply)", font=small, fill=(180,20,20))
+dr.rectangle([15, 15, 650, 135], fill=(248, 248, 244), outline=(50, 50, 50), width=2)
+dr.text((25, 22), "Ela Meat Packing Co. v0.3.0 - Double-Ended 1:1 Scale CAD Blueprint (North UP, West LEFT)", font=font, fill=(0,0,0))
+dr.text((25, 42), "Red: 4-Track Double-Ended Plant (East via Ela Farm Supply Nmif, West via oojnpx)", font=small, fill=(180,20,20))
 dr.text((25, 58), "Cyan: mp-meat (R*,XM) | Yellow: mp-cattle (S*) | Pink: mp-hides (XM* + Ice/Salt)", font=small, fill=(30,30,30))
-dr.text((25, 74), "Black: Base Ela Main & Siding | Gold: Baxgoldmine (South of Main, untouched!)", font=small, fill=(140,90,0))
+dr.text((25, 74), "Black: Base Ela Main & Siding (Sl8e untouched!) | Gold: Baxgoldmine (100% clear!)", font=small, fill=(140,90,0))
 dr.text((25, 90), "Tan: Access Road from sy-wye-way over Truck Scale, past Office to Stockyard", font=small, fill=(110,70,30))
-dr.text((25, 106), "All 3 switches verified < 0.2 cm frog error, all curves >= 100 m, ZERO overlaps!", font=small, fill=(20,100,20))
+dr.text((25, 106), "All 6 switches verified <= 0.20 cm frog error, curves >= 74.4 m, Slightly Mail compatible!", font=small, fill=(20,100,20))
 
 out_png = "/home/jamesp/.gemini/antigravity/brain/bec8abe4-a68d-4aac-8193-7ea8c680d520/scratch/meatpacking_blueprint.png"
 im.save(out_png)

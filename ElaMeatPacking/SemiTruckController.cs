@@ -96,31 +96,36 @@ namespace ElaMeatPacking
         {
             _rig = ArticulatedFactory.BuildSemiRig(parent, template, layer);
 
-            // Verified inbound swept path (kingpin coordinates in plant (s, d) space)
+            // Verified inbound swept path (kingpin coordinates in plant-local (s, d) space,
+            // where world_d = d + PlantFrame.D_SHIFT). Public roads (el-crossing-road & sy-wye-way)
+            // subtract D_SHIFT so the rig stays dead-center on the unmodified base road, then curves
+            // smoothly north onto the shifted plant-road over the Truck Scale and around the west end.
+            const float DS = PlantFrame.D_SHIFT;
             _inPath = BuildSmoothPath(new[]
             {
-                new Vector2(40.0f,  68.0f),
-                new Vector2(25.0f,  42.0f),
-                new Vector2(19.0f,  29.0f),
-                new Vector2(24.0f,  23.2f),
-                new Vector2(45.0f,  23.0f),
-                new Vector2(96.7f,  23.28f),
-                new Vector2(154.7f, 23.67f),
-                new Vector2(205.0f, 24.10f),
-                new Vector2(235.0f, 24.60f),
-                new Vector2(258.28f, 25.00f), // Scale stop 1 (tractor axles centered on scale)
-                new Vector2(266.48f, 25.00f), // Scale stop 2 (trailer tandems centered on scale)
+                new Vector2(40.0f,  68.0f - DS),
+                new Vector2(25.0f,  42.0f - DS),
+                new Vector2(19.0f,  29.0f - DS),
+                new Vector2(24.0f,  23.2f - DS),
+                new Vector2(45.0f,  23.0f - DS),
+                new Vector2(96.7f,  23.28f - DS),
+                new Vector2(154.7f, 23.67f - DS),
+                new Vector2(175.0f, 23.80f - DS), // leaves unmodified sy-wye-way onto plant-road
+                new Vector2(208.0f, 34.50f - DS), // sweeps smoothly north clear of east tracks
+                new Vector2(238.0f, 24.70f),      // straightens dead-on before scale
+                new Vector2(258.28f, 25.00f),     // Scale stop 1 (tractor axles centered on scale)
+                new Vector2(266.48f, 25.00f),     // Scale stop 2 (trailer tandems centered on scale)
                 new Vector2(305.0f, 25.50f),
                 new Vector2(365.0f, 26.00f),
                 new Vector2(395.0f, 27.50f),
                 new Vector2(412.0f, 35.00f),
-                new Vector2(418.0f, 50.00f),
+                new Vector2(418.0f, 50.00f),      // crosses west Track 1 (wt1-ext at plant d=48.62)
                 new Vector2(414.0f, 65.00f),
                 new Vector2(405.0f, 73.00f),
                 new Vector2(403.5f, 82.00f),
                 new Vector2(410.5f, 88.80f),
                 new Vector2(419.0f, 89.80f),
-                new Vector2(429.0f, 89.80f),  // Straightened dead-on along d=89.80 ready to back!
+                new Vector2(429.0f, 89.80f),      // Straightened dead-on along d=89.80 ready to back!
             });
 
             // Verified outbound swept path starting from post-door-close position (405.80, 89.80)
@@ -130,30 +135,32 @@ namespace ElaMeatPacking
                 new Vector2(414.0f,  89.80f),
                 new Vector2(425.0f,  86.00f),
                 new Vector2(430.0f,  74.00f),
-                new Vector2(426.5f,  55.00f),
+                new Vector2(426.5f,  55.00f),     // crosses west Track 1 (wt1-ext at plant d=48.62)
                 new Vector2(417.0f,  36.00f),
                 new Vector2(400.0f,  27.80f),
                 new Vector2(365.0f,  26.00f),
                 new Vector2(305.0f,  25.50f),
-                new Vector2(261.72f, 25.00f), // Outbound scale stop 1 (tractor axles empty)
-                new Vector2(253.52f, 25.00f), // Outbound scale stop 2 (trailer tandems empty)
-                new Vector2(235.0f,  24.60f),
-                new Vector2(205.0f,  24.10f),
-                new Vector2(154.7f,  23.67f),
-                new Vector2(96.7f,   23.28f),
-                new Vector2(45.0f,   23.00f),
-                new Vector2(24.0f,   23.20f),
-                new Vector2(19.0f,   29.00f),
-                new Vector2(25.0f,   42.0f),
-                new Vector2(40.0f,   68.0f),
+                new Vector2(261.72f, 25.00f),     // Outbound scale stop 1 (tractor axles empty)
+                new Vector2(253.52f, 25.00f),     // Outbound scale stop 2 (trailer tandems empty)
+                new Vector2(238.0f,  24.70f),
+                new Vector2(208.0f,  34.50f - DS),
+                new Vector2(175.0f,  23.80f - DS),
+                new Vector2(154.7f,  23.67f - DS),
+                new Vector2(96.7f,   23.28f - DS),
+                new Vector2(45.0f,   23.00f - DS),
+                new Vector2(24.0f,   23.20f - DS),
+                new Vector2(19.0f,   29.00f - DS),
+                new Vector2(25.0f,   42.0f - DS),
+                new Vector2(40.0f,   68.0f - DS),
             });
 
-            _inArcCrossing  = FindArcAtS(_inPath, 141.0f, minArc: 60f);
             _inArcScale1    = FindArcAtS(_inPath, 258.28f, minArc: 100f);
             _inArcScale2    = FindArcAtS(_inPath, 266.48f, minArc: _inArcScale1);
+            // West Track 1 grade crossing (plant d = 48.62): stop cleanly ~10 m before rails on both legs!
+            _inArcCrossing  = FindArcAtD(_inPath, 38.0f, minArc: _inArcScale2 + 120f);
+            _outArcCrossing = FindArcAtD(_outPath, 59.0f, minArc: 25f);
             _outArcScale1   = FindArcAtS(_outPath, 261.72f, minArc: 150f);
             _outArcScale2   = FindArcAtS(_outPath, 253.52f, minArc: _outArcScale1);
-            _outArcCrossing = FindArcAtS(_outPath, 168.5f, minArc: _outArcScale2);
 
             // Start the first delivery quickly (after just 4 seconds) so the player sees it right away!
             _phase = Phase.Cooldown;
@@ -574,20 +581,20 @@ namespace ElaMeatPacking
             {
                 TrainController tc = TrainController.Shared;
                 if (tc == null || tc.Graph == null) return _crossingHoldTimer > 0f;
-                // Check lead-tan grade crossing (s=154.7, d=23.7):
-                //  - Ignore trains on the mainline (d ≈ -5) and Ela passing siding (d ≈ 0)!
-                //  - Only cars actually on the plant spur (d >= 7.0 m) can block this crossing:
-                //    * Stopped or moving within 18 m of crossing center
-                //    * Moving (> 0.3 m/s) within 34 m along the spur lead/ladder
+                // Check west Track 1 grade crossing (wt1-ext at plant-local s ≈ 420.0, d = 48.62):
+                //  - Ignore cars on Track 2/4 (d >= 112), Track 3 (d = 72), or the mainline!
+                //  - Only cars actually on Track 1 (|d - 48.62| <= 5.0 m) can block this crossing:
+                //    * Stopped or moving within 24 m of crossing center
+                //    * Moving (> 0.3 m/s) within 44 m along Track 1 / wt1-ext / wt1-curve
                 foreach (Model.Car car in tc.Cars)
                 {
                     if (car == null || car.IsInBardo) continue;
                     Vector2 sd = PlantFrame.GameToSd(car.GetCenterPosition(tc.Graph));
-                    if (sd.y < 7.0f) continue;
-                    float ds = sd.x - 154.7f;
-                    float dd = sd.y - 23.7f;
+                    if (Mathf.Abs(sd.y - 48.62f) > 5.0f) continue;
+                    float ds = sd.x - 420.0f;
+                    float dd = sd.y - 48.62f;
                     float d2 = ds * ds + dd * dd;
-                    if (d2 < 18.0f * 18.0f || (d2 < 34.0f * 34.0f && Mathf.Abs(car.velocity) > 0.3f))
+                    if (d2 < 24.0f * 24.0f || (d2 < 44.0f * 44.0f && Mathf.Abs(car.velocity) > 0.3f))
                     {
                         _crossingHoldTimer = 1.5f; // wait a natural beat after last car clears
                         return true;
@@ -649,6 +656,24 @@ namespace ElaMeatPacking
             {
                 if (path[i].Arc < minArc) continue;
                 float err = Mathf.Abs(path[i].S - targetS);
+                if (err < bestErr)
+                {
+                    bestErr = err;
+                    bestArc = path[i].Arc;
+                    if (err < 0.25f) break;
+                }
+            }
+            return bestArc;
+        }
+
+        private static float FindArcAtD(List<Sample> path, float targetD, float minArc)
+        {
+            float bestArc = minArc;
+            float bestErr = float.MaxValue;
+            for (int i = 0; i < path.Count; i++)
+            {
+                if (path[i].Arc < minArc) continue;
+                float err = Mathf.Abs(path[i].D - targetD);
                 if (err < bestErr)
                 {
                     bestErr = err;

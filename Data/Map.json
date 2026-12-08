@@ -1,35 +1,155 @@
 {
   "graph": {
     "nodes": {
-      "jamesplotts/elameatpacking/siding-sw": {
+      "jamesplotts/elameatpacking/elead-c0": {
         "position": [
-          9373.085,
-          546.5894,
-          7483.5244
+          9361.7149,
+          546.6423,
+          7518.1271
         ],
         "rotation": [
-          0.3331,
-          290.5348,
+          0.5873,
+          290.5332,
           0.0
         ]
       },
-      "jamesplotts/elameatpacking/lead-end": {
+      "jamesplotts/elameatpacking/elead-end": {
         "position": [
-          9322.3222,
-          546.2058,
-          7523.951
+          9323.5219,
+          546.1336,
+          7548.5433
         ],
         "rotation": [
-          0.3331,
+          0.1762,
           326.5332,
+          0.0
+        ]
+      },
+      "jamesplotts/elameatpacking/west-sw": {
+        "position": [
+          8827.8851,
+          546.2012,
+          7571.6722
+        ],
+        "rotation": [
+          0.0154,
+          63.799,
+          0.0
+        ]
+      },
+      "jamesplotts/elameatpacking/wlead-end": {
+        "position": [
+          8858.4775,
+          546.1913,
+          7591.6921
+        ],
+        "rotation": [
+          0.0154,
+          49.799,
+          0.0
+        ]
+      },
+      "jamesplotts/elameatpacking/wsw1": {
+        "position": [
+          8941.4073,
+          546.08,
+          7661.7756
+        ],
+        "rotation": [
+          0.0,
+          49.799,
+          0.0
+        ]
+      },
+      "jamesplotts/elameatpacking/wt1-join": {
+        "position": [
+          9041.0294,
+          546.08,
+          7679.0439
+        ],
+        "rotation": [
+          0.0,
+          110.5332,
+          0.0
+        ]
+      },
+      "jamesplotts/elameatpacking/wturn0": {
+        "position": [
+          8992.3806,
+          546.08,
+          7704.8528
+        ],
+        "rotation": [
+          0.0,
+          49.799,
+          0.0
+        ]
+      },
+      "jamesplotts/elameatpacking/wturn1": {
+        "position": [
+          9050.8807,
+          546.08,
+          7728.2913
+        ],
+        "rotation": [
+          0.0,
+          86.5332,
+          0.0
+        ]
+      },
+      "jamesplotts/elameatpacking/wsw2": {
+        "position": [
+          9058.8661,
+          546.08,
+          7728.7751
+        ],
+        "rotation": [
+          0.0,
+          86.5332,
+          0.0
+        ]
+      },
+      "jamesplotts/elameatpacking/wt2-join": {
+        "position": [
+          9109.0349,
+          546.08,
+          7721.2475
+        ],
+        "rotation": [
+          0.0,
+          110.5332,
+          0.0
+        ]
+      },
+      "jamesplotts/elameatpacking/wt4-mid": {
+        "position": [
+          9081.384,
+          546.08,
+          7730.1392
+        ],
+        "rotation": [
+          0.0,
+          86.5332,
+          0.0
+        ]
+      },
+      "jamesplotts/elameatpacking/wt4-join": {
+        "position": [
+          9115.1041,
+          546.08,
+          7725.0797
+        ],
+        "rotation": [
+          0.0,
+          110.5332,
           0.0
         ]
       },
       "jamesplotts/elameatpacking/sw1": {
         "position": [
-          9314.3262,
+          9320.6397,
           546.08,
-          7536.047
+          7552.9034
         ],
         "rotation": [
           0.0,
@@ -39,9 +159,9 @@
       },
       "jamesplotts/elameatpacking/t1-start": {
         "position": [
-          9263.5634,
+          9269.8769,
           546.08,
-          7576.4736
+          7593.3301
         ],
         "rotation": [
           0.0,
@@ -51,9 +171,9 @@
       },
       "jamesplotts/elameatpacking/t1-end": {
         "position": [
-          9096.0896,
+          9102.4031,
           546.08,
-          7639.2002
+          7656.0567
         ],
         "rotation": [
           0.0,
@@ -63,9 +183,9 @@
       },
       "jamesplotts/elameatpacking/sw2": {
         "position": [
-          9292.268,
+          9298.5815,
           546.08,
-          7569.4152
+          7586.2717
         ],
         "rotation": [
           0.0,
@@ -75,9 +195,9 @@
       },
       "jamesplotts/elameatpacking/t3-start": {
         "position": [
-          9241.5052,
+          9247.8187,
           546.08,
-          7609.8419
+          7626.6983
         ],
         "rotation": [
           0.0,
@@ -87,9 +207,9 @@
       },
       "jamesplotts/elameatpacking/t3-end": {
         "position": [
-          9190.4914,
+          9196.8049,
           546.08,
-          7628.9489
+          7645.8053
         ],
         "rotation": [
           0.0,
@@ -99,9 +219,9 @@
       },
       "jamesplotts/elameatpacking/t2-mid": {
         "position": [
-          9254.8682,
+          9261.1817,
           546.08,
-          7625.9915
+          7642.8479
         ],
         "rotation": [
           0.0,
@@ -111,9 +231,9 @@
       },
       "jamesplotts/elameatpacking/t2-start": {
         "position": [
-          9204.1054,
+          9210.4189,
           546.08,
-          7666.4181
+          7683.2746
         ],
         "rotation": [
           0.0,
@@ -123,9 +243,9 @@
       },
       "jamesplotts/elameatpacking/t2-end": {
         "position": [
-          9118.3186,
+          9124.6321,
           546.08,
-          7698.5492
+          7715.4057
         ],
         "rotation": [
           0.0,
@@ -135,9 +255,9 @@
       },
       "jamesplotts/elameatpacking/t4-mid": {
         "position": [
-          9244.6663,
+          9250.9798,
           546.08,
-          7641.4243
+          7658.2808
         ],
         "rotation": [
           0.0,
@@ -147,9 +267,9 @@
       },
       "jamesplotts/elameatpacking/t4-start": {
         "position": [
-          9206.9568,
+          9213.2703,
           546.08,
-          7671.4555
+          7688.312
         ],
         "rotation": [
           0.0,
@@ -159,9 +279,9 @@
       },
       "jamesplotts/elameatpacking/t4-end": {
         "position": [
-          9120.324,
+          9126.6375,
           546.08,
-          7703.9035
+          7720.7599
         ],
         "rotation": [
           0.0,
@@ -171,25 +291,103 @@
       }
     },
     "segments": {
-      "Sl8e": {
-        "a": "Nkbia",
-        "b": "jamesplotts/elameatpacking/siding-sw",
-        "groupId": ""
-      },
-      "jamesplotts/elameatpacking/siding-west": {
-        "a": "jamesplotts/elameatpacking/siding-sw",
-        "b": "Nootp",
-        "groupId": ""
-      },
-      "jamesplotts/elameatpacking/lead-curve": {
-        "a": "jamesplotts/elameatpacking/siding-sw",
-        "b": "jamesplotts/elameatpacking/lead-end",
+      "jamesplotts/elameatpacking/elead-tan0": {
+        "a": "Nmif",
+        "b": "jamesplotts/elameatpacking/elead-c0",
         "groupId": "",
         "speedLimit": 15
       },
-      "jamesplotts/elameatpacking/lead-tan": {
-        "a": "jamesplotts/elameatpacking/lead-end",
+      "jamesplotts/elameatpacking/elead-curve": {
+        "a": "jamesplotts/elameatpacking/elead-c0",
+        "b": "jamesplotts/elameatpacking/elead-end",
+        "groupId": "",
+        "speedLimit": 15
+      },
+      "jamesplotts/elameatpacking/elead-tan1": {
+        "a": "jamesplotts/elameatpacking/elead-end",
         "b": "jamesplotts/elameatpacking/sw1",
+        "groupId": "",
+        "speedLimit": 15
+      },
+      "oojnpx": {
+        "a": "1w7ewv",
+        "b": "jamesplotts/elameatpacking/west-sw",
+        "groupId": ""
+      },
+      "jamesplotts/elameatpacking/oojnpx-east": {
+        "a": "jamesplotts/elameatpacking/west-sw",
+        "b": "st5r1e",
+        "groupId": ""
+      },
+      "jamesplotts/elameatpacking/wlead-curve": {
+        "a": "jamesplotts/elameatpacking/west-sw",
+        "b": "jamesplotts/elameatpacking/wlead-end",
+        "groupId": "",
+        "speedLimit": 15
+      },
+      "jamesplotts/elameatpacking/wlead-tan1": {
+        "a": "jamesplotts/elameatpacking/wlead-end",
+        "b": "jamesplotts/elameatpacking/wsw1",
+        "groupId": "",
+        "speedLimit": 15
+      },
+      "jamesplotts/elameatpacking/wt1-curve": {
+        "a": "jamesplotts/elameatpacking/wsw1",
+        "b": "jamesplotts/elameatpacking/wt1-join",
+        "groupId": "",
+        "speedLimit": 15
+      },
+      "jamesplotts/elameatpacking/wt1-ext": {
+        "a": "jamesplotts/elameatpacking/wt1-join",
+        "b": "jamesplotts/elameatpacking/t1-end",
+        "groupId": "",
+        "speedLimit": 15
+      },
+      "jamesplotts/elameatpacking/wlead-tan2": {
+        "a": "jamesplotts/elameatpacking/wsw1",
+        "b": "jamesplotts/elameatpacking/wturn0",
+        "groupId": "",
+        "speedLimit": 15
+      },
+      "jamesplotts/elameatpacking/wlead-turn": {
+        "a": "jamesplotts/elameatpacking/wturn0",
+        "b": "jamesplotts/elameatpacking/wturn1",
+        "groupId": "",
+        "speedLimit": 15
+      },
+      "jamesplotts/elameatpacking/wlad": {
+        "a": "jamesplotts/elameatpacking/wturn1",
+        "b": "jamesplotts/elameatpacking/wsw2",
+        "groupId": "",
+        "speedLimit": 15
+      },
+      "jamesplotts/elameatpacking/wt2-curve": {
+        "a": "jamesplotts/elameatpacking/wsw2",
+        "b": "jamesplotts/elameatpacking/wt2-join",
+        "groupId": "",
+        "speedLimit": 15
+      },
+      "jamesplotts/elameatpacking/wt2-ext": {
+        "a": "jamesplotts/elameatpacking/wt2-join",
+        "b": "jamesplotts/elameatpacking/t2-end",
+        "groupId": "",
+        "speedLimit": 15
+      },
+      "jamesplotts/elameatpacking/wt4-lead": {
+        "a": "jamesplotts/elameatpacking/wsw2",
+        "b": "jamesplotts/elameatpacking/wt4-mid",
+        "groupId": "",
+        "speedLimit": 15
+      },
+      "jamesplotts/elameatpacking/wt4-curve": {
+        "a": "jamesplotts/elameatpacking/wt4-mid",
+        "b": "jamesplotts/elameatpacking/wt4-join",
+        "groupId": "",
+        "speedLimit": 15
+      },
+      "jamesplotts/elameatpacking/wt4-ext": {
+        "a": "jamesplotts/elameatpacking/wt4-join",
+        "b": "jamesplotts/elameatpacking/t4-end",
         "groupId": "",
         "speedLimit": 15
       },
@@ -268,9 +466,9 @@
           "ela-meat-packing": {
             "name": "Ela Meat Packing Co.",
             "position": [
-              9179.676,
+              9185.9895,
               546.08,
-              7628.5831
+              7645.4395
             ],
             "usesContract": true,
             "trackSpans": {
@@ -390,9 +588,9 @@
       "kind": "Prop",
       "identifier": "rtm.mow.nick-building-pack/union-ice-company",
       "position": [
-        9229.5489,
+        9235.8624,
         546.08,
-        7602.0811
+        7618.9375
       ],
       "rotation": [
         0.0,
@@ -409,9 +607,9 @@
       "kind": "Prop",
       "identifier": "rr/gcs-stenzel-mfg",
       "position": [
-        9185.1843,
+        9191.4978,
         546.08,
-        7631.8855
+        7648.742
       ],
       "rotation": [
         0.0,
@@ -428,9 +626,9 @@
       "kind": "Prop",
       "identifier": "rr/freight-house-general",
       "position": [
-        9127.728,
+        9134.0415,
         546.08,
-        7633.864
+        7650.7205
       ],
       "rotation": [
         0.0,
@@ -447,9 +645,9 @@
       "kind": "Prop",
       "identifier": "rr/deck-modular-10ft-by-40ft",
       "position": [
-        9184.8361,
+        9191.1496,
         546.08,
-        7609.8582
+        7626.7147
       ],
       "rotation": [
         0.0,
@@ -466,9 +664,9 @@
       "kind": "Prop",
       "identifier": "rr/brick-substation-medium",
       "position": [
-        9193.6668,
+        9199.9803,
         546.08,
-        7617.4697
+        7634.3262
       ],
       "rotation": [
         0.0,
@@ -485,9 +683,9 @@
       "kind": "Prop",
       "identifier": "rr/power-house-stack",
       "position": [
-        9205.0798,
+        9211.3933,
         546.08,
-        7613.729
+        7630.5854
       ],
       "rotation": [
         0.0,
@@ -504,9 +702,9 @@
       "kind": "Prop",
       "identifier": "rr/industrial-tank2",
       "position": [
-        9212.0577,
+        9218.3712,
         546.08,
-        7608.1255
+        7624.9819
       ],
       "rotation": [
         0.0,
@@ -523,9 +721,9 @@
       "kind": "Prop",
       "identifier": "rr/industrial-tank2",
       "position": [
-        9213.7413,
+        9220.0548,
         546.08,
-        7612.6205
+        7629.477
       ],
       "rotation": [
         0.0,
@@ -542,9 +740,9 @@
       "kind": "Prop",
       "identifier": "jamesplotts/stockyard-main-pen",
       "position": [
-        9169.7167,
+        9176.0302,
         546.08,
-        7655.5922
+        7672.4486
       ],
       "rotation": [
         0.0,
@@ -561,9 +759,9 @@
       "kind": "Prop",
       "identifier": "jamesplotts/stockyard-l-pen",
       "position": [
-        9136.753,
+        9143.0665,
         546.08,
-        7667.9386
+        7684.7951
       ],
       "rotation": [
         0.0,
@@ -580,9 +778,9 @@
       "kind": "Prop",
       "identifier": "jamesplotts/cattle-semi-trailer",
       "position": [
-        9140.1825,
+        9146.496,
         546.08,
-        7608.6703
+        7625.5268
       ],
       "rotation": [
         0.0,
@@ -599,9 +797,9 @@
       "kind": "Prop",
       "identifier": "rr/oil-supply-house",
       "position": [
-        9223.9729,
+        9230.2864,
         546.08,
-        7627.1083
+        7643.9647
       ],
       "rotation": [
         0.0,
@@ -618,9 +816,9 @@
       "kind": "Prop",
       "identifier": "rr/deck-modular-10ft-by-40ft",
       "position": [
-        9227.3575,
+        9233.671,
         546.08,
-        7619.0385
+        7635.8949
       ],
       "rotation": [
         0.0,
@@ -637,9 +835,9 @@
       "kind": "Prop",
       "identifier": "rr/deck-modular-10ft-by-40ft",
       "position": [
-        9215.4643,
+        9221.7778,
         546.08,
-        7623.493
+        7640.3494
       ],
       "rotation": [
         0.0,
@@ -656,9 +854,9 @@
       "kind": "Prop",
       "identifier": "rr/deck-modular-ramp-10ft-by-20ft",
       "position": [
-        9233.304,
+        9239.6176,
         546.08,
-        7616.8112
+        7633.6676
       ],
       "rotation": [
         0.0,
@@ -675,9 +873,9 @@
       "kind": "Prop",
       "identifier": "rr/roadmaster-office",
       "position": [
-        9224.4647,
+        9230.7782,
         546.08,
-        7577.1028
+        7593.9592
       ],
       "rotation": [
         0.0,
@@ -694,9 +892,9 @@
       "kind": "Prop",
       "identifier": "rr/small-truck-scale",
       "position": [
-        9220.7818,
+        9227.0954,
         546.08,
-        7567.2699
+        7584.1263
       ],
       "rotation": [
         0.0,
@@ -713,9 +911,9 @@
       "kind": "Prop",
       "identifier": "rr/utility-shed",
       "position": [
-        9204.2132,
+        9210.5267,
         546.08,
-        7585.7558
+        7602.6122
       ],
       "rotation": [
         0.0,
@@ -732,9 +930,9 @@
       "kind": "Prop",
       "identifier": "rtm.mow.rex-truck-pack-1/rex-truck1",
       "position": [
-        9188.8789,
+        9195.1924,
         546.08,
-        7590.4313
+        7607.2878
       ],
       "rotation": [
         0.0,
@@ -751,9 +949,9 @@
       "kind": "Prop",
       "identifier": "rtm.mow.rex-truck-pack-1/rex-truck3",
       "position": [
-        9173.8954,
+        9180.2089,
         546.08,
-        7596.0433
+        7612.8998
       ],
       "rotation": [
         0.0,
@@ -770,9 +968,9 @@
       "kind": "Prop",
       "identifier": "rtm.mow.rex-truck-pack-1/rex-truck4",
       "position": [
-        9244.7163,
+        9251.0298,
         546.08,
-        7568.4498
+        7585.3063
       ],
       "rotation": [
         0.0,
@@ -789,9 +987,9 @@
       "kind": "Prop",
       "identifier": "rtm.mow.scenery-crates/crate01",
       "position": [
-        9187.7917,
+        9194.1052,
         547.244,
-        7608.9114
+        7625.7678
       ],
       "rotation": [
         -90.0,
@@ -808,9 +1006,9 @@
       "kind": "Prop",
       "identifier": "rtm.mow.scenery-crates/crate02",
       "position": [
-        9185.5207,
+        9191.8342,
         547.642,
-        7609.9756
+        7626.832
       ],
       "rotation": [
         -90.0,
@@ -827,9 +1025,9 @@
       "kind": "Prop",
       "identifier": "rtm.mow.scenery-crates/palette01",
       "position": [
-        9182.6412,
+        9188.9547,
         547.261,
-        7610.8405
+        7627.697
       ],
       "rotation": [
         -90.0,
@@ -846,9 +1044,9 @@
       "kind": "Prop",
       "identifier": "rtm.mow.scenery-crates/crate03",
       "position": [
-        9221.7913,
+        9228.1048,
         547.642,
-        7621.2834
+        7638.1399
       ],
       "rotation": [
         -90.0,
@@ -865,9 +1063,9 @@
       "kind": "Prop",
       "identifier": "rtm.mow.scenery-crates/crate02",
       "position": [
-        9218.0454,
+        9224.3589,
         547.642,
-        7622.6865
+        7639.5429
       ],
       "rotation": [
         -90.0,
@@ -887,48 +1085,48 @@
         "points": {
           "a": {
             "position": [
-              71.0944,
-              0.0,
-              -38.2675
+              92.7697,
+              0.27,
+              -65.9275
             ],
             "rotation": [
               0.0,
-              290.5332,
+              300.5332,
               0.0
             ],
             "width": 6.7
           },
           "b": {
             "position": [
-              43.1757,
-              0.0,
-              -27.2768
+              65.6193,
+              0.12,
+              -44.3325
             ],
             "rotation": [
               0.0,
-              290.5332,
+              308.5332,
               0.0
             ],
             "width": 6.7
           },
           "c": {
             "position": [
-              19.9042,
+              40.4013,
               0.0,
-              -18.1334
+              -26.1309
             ],
             "rotation": [
               0.0,
-              290.5332,
+              293.5332,
               0.0
             ],
             "width": 6.7
           },
           "d": {
             "position": [
-              -22.0615,
+              19.9043,
               0.0,
-              -1.8814
+              -18.1335
             ],
             "rotation": [
               0.0,
@@ -938,6 +1136,19 @@
             "width": 6.7
           },
           "e": {
+            "position": [
+              -22.0615,
+              0.0,
+              -1.8815
+            ],
+            "rotation": [
+              0.0,
+              290.5332,
+              0.0
+            ],
+            "width": 6.7
+          },
+          "f": {
             "position": [
               -78.0742,
               0.0,
@@ -950,11 +1161,11 @@
             ],
             "width": 6.5
           },
-          "f": {
+          "g": {
             "position": [
               -117.4093,
               0.0,
-              42.9074
+              42.9073
             ],
             "rotation": [
               0.0,
@@ -963,7 +1174,7 @@
             ],
             "width": 6.2
           },
-          "g": {
+          "h": {
             "position": [
               -116.953,
               0.0,
@@ -976,7 +1187,7 @@
             ],
             "width": 6.5
           },
-          "h": {
+          "i": {
             "position": [
               -103.3861,
               0.0,
@@ -990,13 +1201,13 @@
             "width": 7.5
           }
         },
-        "yOffset": -0.05,
+        "yOffset": -0.08,
         "renderMesh": false
       },
       "position": [
-        9200.8776,
+        9207.1911,
         546.08,
-        7585.4033
+        7602.2598
       ],
       "rotation": [
         0.0,
@@ -1009,97 +1220,19 @@
         1.0
       ]
     },
-    "sy-wye-way": {
-      "params": {
-        "points": {
-          "g": {
-            "position": [
-              -227.517578,
-              -0.1264,
-              88.69043
-            ]
-          },
-          "i": {
-            "position": [
-              -144.4595,
-              -0.1364,
-              56.937
-            ],
-            "rotation": [
-              0.0,
-              110.9254,
-              0.0
-            ],
-            "width": 6.70560026
-          },
-          "j": {
-            "position": [
-              -122.8644,
-              -0.1364,
-              48.6811
-            ],
-            "rotation": [
-              0.0,
-              110.9254,
-              0.0
-            ],
-            "width": 6.70560026
-          },
-          "k": {
-            "position": [
-              -115.5719,
-              -0.1564,
-              45.8932
-            ],
-            "rotation": [
-              0.0,
-              110.9254,
-              0.0
-            ],
-            "width": 6.70560026
-          },
-          "l": {
-            "position": [
-              -107.9139,
-              -0.1164,
-              42.9655
-            ],
-            "rotation": [
-              0.0,
-              110.9254,
-              0.0
-            ],
-            "width": 6.70560026
-          },
-          "m": {
-            "position": [
-              -87.98,
-              0.2936,
-              35.3447
-            ],
-            "rotation": [
-              0.0,
-              110.9254,
-              0.0
-            ],
-            "width": 6.70560026
-          }
-        }
-      }
-    },
     "jamesplotts/elameatpacking/pad-main": {
       "kind": "RectangleMask",
       "sizeX": 108.0,
       "sizeZ": 246.0,
       "order": 0,
       "radius": 4.0,
-      "falloff": 15.0,
+      "falloff": 11.0,
       "flattenHeightmap": true,
       "biomeClass": 23,
       "position": [
-        9180.4933,
+        9186.8068,
         546.08,
-        7633.6162
+        7650.4726
       ],
       "rotation": [
         0.0,
@@ -1122,9 +1255,9 @@
       "flattenHeightmap": false,
       "biomeClass": 80,
       "position": [
-        9090.708,
+        9097.0215,
         546.08,
-        7670.4484
+        7687.3048
       ],
       "rotation": [
         0.0,
@@ -1147,9 +1280,9 @@
       "flattenHeightmap": false,
       "biomeClass": 22,
       "position": [
-        9155.5526,
+        9161.8661,
         546.08,
-        7661.1109
+        7677.9673
       ],
       "rotation": [
         0.0,
@@ -1172,9 +1305,9 @@
       "flattenHeightmap": false,
       "biomeClass": 80,
       "position": [
-        9206.8489,
+        9213.1624,
         546.08,
-        7579.9633
+        7596.8197
       ],
       "rotation": [
         0.0,
@@ -1187,23 +1320,98 @@
         1.0
       ]
     },
-    "jamesplotts/elameatpacking/pad-lead-clear": {
+    "jamesplotts/elameatpacking/pad-elead-clear": {
       "kind": "RectangleMask",
-      "sizeX": 24.0,
-      "sizeZ": 105.0,
+      "sizeX": 22.0,
+      "sizeZ": 135.0,
       "order": -1,
       "radius": 2.0,
-      "falloff": 8.0,
+      "falloff": 6.0,
       "flattenHeightmap": false,
       "biomeClass": 23,
       "position": [
-        9306.8178,
+        9330.4577,
         546.08,
-        7540.3847
+        7546.4802
       ],
       "rotation": [
         0.0,
-        326.5332,
+        312.5332,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/elameatpacking/pad-wlead-clear": {
+      "kind": "RectangleMask",
+      "sizeX": 24.0,
+      "sizeZ": 225.0,
+      "order": -1,
+      "radius": 2.0,
+      "falloff": 6.0,
+      "flattenHeightmap": false,
+      "biomeClass": 23,
+      "position": [
+        8910.1329,
+        546.08,
+        7638.2625
+      ],
+      "rotation": [
+        0.0,
+        49.799,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/elameatpacking/pad-wt1-clear": {
+      "kind": "RectangleMask",
+      "sizeX": 24.0,
+      "sizeZ": 130.0,
+      "order": -1,
+      "radius": 2.0,
+      "falloff": 6.0,
+      "flattenHeightmap": false,
+      "biomeClass": 23,
+      "position": [
+        9021.8702,
+        546.08,
+        7677.6772
+      ],
+      "rotation": [
+        0.0,
+        290.5332,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "jamesplotts/elameatpacking/pad-wsw2-clear": {
+      "kind": "RectangleMask",
+      "sizeX": 26.0,
+      "sizeZ": 125.0,
+      "order": -1,
+      "radius": 2.0,
+      "falloff": 6.0,
+      "flattenHeightmap": false,
+      "biomeClass": 23,
+      "position": [
+        9067.9808,
+        546.08,
+        7723.8101
+      ],
+      "rotation": [
+        0.0,
+        86.5332,
         0.0
       ],
       "scale": [
