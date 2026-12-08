@@ -277,16 +277,16 @@ namespace ElaMeatPacking
             float hour = 12f;
             try
             {
-                GameDateTime now = TimeWeather.Now;
-                hour = now.Hours + now.Minutes / 60f;
+                // GameDateTime.Hours is already fractional hours in 0..24 (Minutes is Hours * 60f!)
+                hour = TimeWeather.Now.Hours;
             }
             catch
             {
                 // Ignore if TimeWeather isn't ready yet
             }
 
-            bool isDaytimeHours = hour >= 6.75f && hour < 17.5f;
-            bool clockNight = hour >= 19.5f || hour < 5.5f;
+            bool isDaytimeHours = hour >= 6.75f && hour < 18.0f;
+            bool clockNight = hour >= 19.25f || hour < 5.75f;
 
             if (_subscribedToClockDriver)
             {
