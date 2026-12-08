@@ -164,10 +164,44 @@ namespace ElaMeatPacking
             _people.Add(p);
         }
 
-        public void CollectActorPositions(List<Vector2> outPos)
+        public void CollectGatePassages(List<StockyardGateController.ActorSegment> outSegs)
         {
+            const float lookaheadDist = 2.4f;
             for (int i = 0; i < _people.Count; i++)
-                outPos.Add(new Vector2(_people[i].S, _people[i].D));
+            {
+                PersonAgent p = _people[i];
+                if (p.IsHidden) continue;
+                bool isStockyardHand = p.Role == Role.MainAlleyCowboy || p.Role == Role.WestChuteCowboy
+                                    || p.Role == Role.PenRiderMain    || p.Role == Role.PenRiderWest;
+                if (!isStockyardHand) continue;
+
+                Vector2 cur = new Vector2(p.S, p.D);
+                outSegs.Add(new StockyardGateController.ActorSegment(cur, cur));
+
+                if (p.Route == null || p.Route.Count == 0 || p.Speed < 0.05f)
+                    continue;
+
+                float rem = lookaheadDist;
+                Vector2 prev = cur;
+                for (int r = p.RouteIdx; r < p.Route.Count && rem > 0.01f; r++)
+                {
+                    Vector2 nxt = p.Route[r];
+                    float segLen = Vector2.Distance(prev, nxt);
+                    if (segLen < 1e-4f) continue;
+                    if (segLen <= rem)
+                    {
+                        outSegs.Add(new StockyardGateController.ActorSegment(prev, nxt));
+                        rem -= segLen;
+                        prev = nxt;
+                    }
+                    else
+                    {
+                        Vector2 clipped = Vector2.Lerp(prev, nxt, rem / segLen);
+                        outSegs.Add(new StockyardGateController.ActorSegment(prev, clipped));
+                        break;
+                    }
+                }
+            }
         }
 
         private static AvatarPrefab TrySpawnGameAvatar(Gender gender, int skinTone, string hat, string bandana, string gloves, string glasses,

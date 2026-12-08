@@ -294,10 +294,40 @@ namespace ElaMeatPacking
             return false;
         }
 
-        public void CollectActorPositions(List<Vector2> outPos)
+        public void CollectGatePassages(List<StockyardGateController.ActorSegment> outSegs)
         {
+            const float lookaheadDist = 2.6f;
             for (int i = 0; i < _cows.Count; i++)
-                outPos.Add(new Vector2(_cows[i].S, _cows[i].D));
+            {
+                CowAgent c = _cows[i];
+                // Only cows actively walking a chute/butcher path cross gates (penned cattle stay inside their fences)
+                if ((c.Mode != CowMode.ChutePath && c.Mode != CowMode.ButcherExit) || c.Path == null)
+                    continue;
+
+                Vector2 cur = new Vector2(c.S, c.D);
+                outSegs.Add(new StockyardGateController.ActorSegment(cur, cur));
+
+                float rem = lookaheadDist;
+                Vector2 prev = cur;
+                for (int w = c.PathIndex; w < c.Path.Count && rem > 0.01f; w++)
+                {
+                    Vector2 nxt = new Vector2(c.Path[w].S, c.Path[w].D);
+                    float segLen = Vector2.Distance(prev, nxt);
+                    if (segLen < 1e-4f) continue;
+                    if (segLen <= rem)
+                    {
+                        outSegs.Add(new StockyardGateController.ActorSegment(prev, nxt));
+                        rem -= segLen;
+                        prev = nxt;
+                    }
+                    else
+                    {
+                        Vector2 clipped = Vector2.Lerp(prev, nxt, rem / segLen);
+                        outSegs.Add(new StockyardGateController.ActorSegment(prev, clipped));
+                        break;
+                    }
+                }
+            }
         }
 
         public void Update(float dt)

@@ -32,11 +32,14 @@ All four switches are graded with frog height differences under `0.3 cm` (`2 cm`
 
 ## Install
 
-Extract the `ElaMeatPacking` folder from `ElaMeatPacking_0.2.0.zip` into `Documents\Railroader\Mods\`, enable **Allow Unsafe DLL Mods** in Preferences, and enable **Ela Meat Packing Plant** under **Mods** on the main menu.
+Extract the `ElaMeatPacking` folder from `ElaMeatPacking_0.2.1.zip` into `Documents\Railroader\Mods\`, enable **Allow Unsafe DLL Mods** in Preferences, and enable **Ela Meat Packing Plant** under **Mods** on the main menu.
 
 Before loading an existing save with it for the first time, clear any cars off the Ela passing siding (`Sl8e`).
 
 ## Changelog
+
+### 0.2.1
+- Fixed stockyard gate triggering so gates only open when a cow or cowboy's path actually crosses through the gate doorway (instead of swinging open when walking past along the central or north unloading alley or grazing beside a fence)
 
 ### 0.2.0
 - Added custom 6 ft timber stockyard pens (`stockyard-main-pen`, `stockyard-l-pen`) with 5 north railcar chutes on exact 1-car (`12.90 m`) centers, continuous North Unloading Alley, South Butcher Chute, and West Semi-Trailer Chute
