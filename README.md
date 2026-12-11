@@ -2,8 +2,6 @@
 
 **Download:** [railroadermods.com/mod/ela-meat-packing](https://railroadermods.com/mod/ela-meat-packing) (virus-scanned releases), or install and keep it updated with the [Switchyard mod manager](https://github.com/jamesplotts/switchyard).
 
-Mod Catalog: https://jamesplotts.github.io/railroader-mods/#mod=ela-meat-packing
-
 An industry & live-scenery mod for Railroader 0.6 (Maintenance of Way) that adds **Ela Meat Packing Co.** on the flat north riverside bottomland at Ela as a **double-ended four-track industrial complex** — natively compatible with **Slightly Mail Service - Bryson**, **Baxterville's Ela Goldmine**, and **RE.Ela**.
 
 ## Layout & Tracks
