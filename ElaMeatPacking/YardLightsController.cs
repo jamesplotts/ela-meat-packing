@@ -20,6 +20,8 @@ namespace ElaMeatPacking
         private sealed class ManagedLight
         {
             public Light Spot;
+            public Light Glow;        // small point light at the bulb, so the lamp itself reads as lit
+            public float GlowPeak;
             public Material BulbMat;
             public float PeakIntensity;
             public float LightLevelOffset; // small per-lamp/bank stagger around 0.70 / 0.80
@@ -133,11 +135,27 @@ namespace ElaMeatPacking
                     spot.shadows = LightShadows.None;
                     spot.enabled = false;
 
+                    // A small warm point light right at the bulb: lights the inside of the shade and the
+                    // top of the pole, so each lamp shows as a light source from across the yard at night.
+                    var glowGo = new GameObject("Glow");
+                    glowGo.layer = layer;
+                    glowGo.transform.SetParent(go.transform, false);
+                    glowGo.transform.localPosition = new Vector3(0f, 6.98f, 1.35f);
+                    var glow = glowGo.AddComponent<Light>();
+                    glow.type = LightType.Point;
+                    glow.color = new Color(1.0f, 0.82f, 0.52f);
+                    glow.range = 3.5f;
+                    glow.intensity = 0f;
+                    glow.shadows = LightShadows.None;
+                    glow.enabled = false;
+
                     // Stagger dusk/dawn thresholds slightly so yard lamps click on naturally one by one!
                     float offset = (((i * 37) % 10) - 4.5f) * 0.004f; // -0.018 .. +0.018
                     _lights.Add(new ManagedLight
                     {
                         Spot = spot,
+                        Glow = glow,
+                        GlowPeak = 1.6f,
                         BulbMat = bulbMat,
                         PeakIntensity = sp.PeakIntensity,
                         LightLevelOffset = offset,
@@ -316,6 +334,11 @@ namespace ElaMeatPacking
             {
                 l.Spot.enabled = lit;
                 l.Spot.intensity = l.Level * l.PeakIntensity;
+            }
+            if (l.Glow != null)
+            {
+                l.Glow.enabled = lit;
+                l.Glow.intensity = l.Level * l.GlowPeak;
             }
             if (l.BulbMat != null && l.BulbMat.HasProperty("_EmissionColor"))
             {

@@ -37,11 +37,15 @@ All six switches are verified with frog height differences `<= 0.20 cm` (`2 cm` 
 
 ## Install
 
-Extract the `ElaMeatPacking` folder from `ElaMeatPacking_0.3.0.zip` into `Documents\Railroader\Mods\`, enable **Allow Unsafe DLL Mods** in Preferences, and enable **Ela Meat Packing Plant** under **Mods** on the main menu.
+Extract the `ElaMeatPacking` folder from `ElaMeatPacking_0.3.1.zip` into `Documents\Railroader\Mods\`, enable **Allow Unsafe DLL Mods** in Preferences, and enable **Ela Meat Packing Plant** under **Mods** on the main menu.
 
 Before upgrading from `0.2.x` on an existing save, clear any railcars off the old plant tracks and west mainline segment (`oojnpx`) west of Ela.
 
 ## Changelog
+
+### 0.3.1
+
+- Each of the 10 yard light poles now has a small warm light at its bulb, so the lamps themselves glow at night (lighting the inside of the shade and the pole top), not just the ground under them.
 
 ### 0.3.0
 - **Native compatibility with Slightly Mail Service - Bryson** (plus Baxterville's Ela Goldmine and RE.Ela): removed the east turnout on Ela passing siding (`Sl8e`) and all modifications to `sy-wye-way`
