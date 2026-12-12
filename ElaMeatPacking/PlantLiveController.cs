@@ -140,7 +140,7 @@ namespace ElaMeatPacking
                 _lights?.Update(dt, lightsVisible);
                 if (!nearEla) return;
                 _herd?.Update(dt);
-                _semi?.Update(dt, _herd);
+                _semi?.Update(dt, _herd, _lights != null && _lights.IsNight);
                 _workers?.Update(dt, _herd, _semi, _lights != null && _lights.IsNight);
                 _gates?.Update(dt, _herd, _workers);
             }

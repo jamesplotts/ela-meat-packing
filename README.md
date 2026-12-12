@@ -46,6 +46,7 @@ Before upgrading from `0.2.x` on an existing save, clear any railcars off the ol
 ### 0.3.1
 
 - Each of the 10 yard light poles now has a small warm light at its bulb, so the lamps themselves glow at night (lighting the inside of the shade and the pole top), not just the ground under them.
+- The cattle semi drives with its headlights and running lights on from dusk to dawn (with a small glow at each headlight lens), and with them off by day.
 
 ### 0.3.0
 - **Native compatibility with Slightly Mail Service - Bryson** (plus Baxterville's Ela Goldmine and RE.Ela): removed the east turnout on Ela passing siding (`Sl8e`) and all modifications to `sy-wye-way`

@@ -111,6 +111,8 @@ namespace ElaMeatPacking
         public Material TailBrakeMat;
         public Material ReverseMat;
         public Light HeadlightSpot;
+        public Light HeadGlowL;      // small point lights at each headlight lens, so the lamps read as lit
+        public Light HeadGlowR;
         public Light ReverseSpotL;
         public Light ReverseSpotR;
         public Light BrakePointL;
@@ -119,6 +121,8 @@ namespace ElaMeatPacking
         public void SetLights(bool headlightsOn, bool braking, bool reversing)
         {
             if (HeadlightSpot != null) HeadlightSpot.enabled = headlightsOn;
+            if (HeadGlowL != null) HeadGlowL.enabled = headlightsOn;
+            if (HeadGlowR != null) HeadGlowR.enabled = headlightsOn;
             if (ReverseSpotL != null) ReverseSpotL.enabled = reversing;
             if (ReverseSpotR != null) ReverseSpotR.enabled = reversing;
             float brkInt = braking ? 1.8f : 0.45f;
@@ -385,6 +389,25 @@ namespace ElaMeatPacking
             hlSpot.intensity = 3.2f;
             hlSpot.shadows = LightShadows.None;
 
+            // A small warm glow just in front of each headlight lens (lenses at x = ±0.855, y ≈ 1.24, z ≈ 4.2)
+            Light MakeHeadGlow(string name, float x)
+            {
+                var g = new GameObject(name);
+                g.layer = layer;
+                g.transform.SetParent(tractor, false);
+                g.transform.localPosition = new Vector3(x, 1.24f, 4.34f);
+                var l = g.AddComponent<Light>();
+                l.type = LightType.Point;
+                l.color = new Color(1.0f, 0.90f, 0.70f);
+                l.range = 2.2f;
+                l.intensity = 1.4f;
+                l.shadows = LightShadows.None;
+                l.enabled = false;
+                return l;
+            }
+            Light headGlowL = MakeHeadGlow("HeadGlowL", -0.855f);
+            Light headGlowR = MakeHeadGlow("HeadGlowR", +0.855f);
+
             var steerFL = new GameObject("SteerFL"); steerFL.layer = layer; steerFL.transform.SetParent(tractor, false); steerFL.transform.localPosition = new Vector3(-0.96f, 0.50f, 3.45f);
             var steerFR = new GameObject("SteerFR"); steerFR.layer = layer; steerFR.transform.SetParent(tractor, false); steerFR.transform.localPosition = new Vector3( 0.96f, 0.50f, 3.45f);
             var wFL = AddPart("WheelFL", "semi-wheel-single", steerFL.transform, Vector3.zero, template, layer).transform;
@@ -488,6 +511,8 @@ namespace ElaMeatPacking
                 TailBrakeMat = tailBrakeMat,
                 ReverseMat = reverseMat,
                 HeadlightSpot = hlSpot,
+                HeadGlowL = headGlowL,
+                HeadGlowR = headGlowR,
                 ReverseSpotL = revSpotL,
                 ReverseSpotR = revSpotR,
                 BrakePointL = brkPtL,

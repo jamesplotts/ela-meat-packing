@@ -193,8 +193,9 @@ namespace ElaMeatPacking
             ApplyRigTransform();
         }
 
-        public void Update(float dt, HerdController herd)
+        public void Update(float dt, HerdController herd, bool night)
         {
+            _night = night;
             _isDecelerating = false;
             if (_crossingHoldTimer > 0f)
                 _crossingHoldTimer -= dt;
@@ -572,8 +573,10 @@ namespace ElaMeatPacking
                           || _phase == Phase.OpeningGates
                           || _phase == Phase.BackFinalDock;
             bool braking = _speed < 0.15f || _isDecelerating;
-            _rig.SetLights(active, braking, reversing);
+            _rig.SetLights(active && _night, braking, reversing);
         }
+
+        private bool _night;   // dusk to dawn: headlights and running lights on
 
         private bool IsCrossingOccupied()
         {
