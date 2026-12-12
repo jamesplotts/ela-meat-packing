@@ -37,11 +37,15 @@ All six switches are verified with frog height differences `<= 0.20 cm` (`2 cm` 
 
 ## Install
 
-Extract the `ElaMeatPacking` folder from `ElaMeatPacking_0.3.1.zip` into `Documents\Railroader\Mods\`, enable **Allow Unsafe DLL Mods** in Preferences, and enable **Ela Meat Packing Plant** under **Mods** on the main menu.
+Extract the `ElaMeatPacking` folder from `ElaMeatPacking_0.3.2.zip` into `Documents\Railroader\Mods\`, enable **Allow Unsafe DLL Mods** in Preferences, and enable **Ela Meat Packing Plant** under **Mods** on the main menu.
 
 Before upgrading from `0.2.x` on an existing save, clear any railcars off the old plant tracks and west mainline segment (`oojnpx`) west of Ela.
 
 ## Changelog
+
+### 0.3.2
+
+- Fixed the game's "Track marker Ma7t is not on the track" warning: the plant's west switch shortened the main-line segment that a game marker sits on, so the marker is now moved to the same spot on the other half of the split.
 
 ### 0.3.1
 
