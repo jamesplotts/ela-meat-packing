@@ -37,11 +37,15 @@ All six switches are verified with frog height differences `<= 0.20 cm` (`2 cm` 
 
 ## Install
 
-Extract the `ElaMeatPacking` folder from `ElaMeatPacking_0.3.2.zip` into `Documents\Railroader\Mods\`, enable **Allow Unsafe DLL Mods** in Preferences, and enable **Ela Meat Packing Plant** under **Mods** on the main menu.
+Extract the `ElaMeatPacking` folder from `ElaMeatPacking_0.3.3.zip` into `Documents\Railroader\Mods\`, enable **Allow Unsafe DLL Mods** in Preferences, and enable **Ela Meat Packing Plant** under **Mods** on the main menu.
 
 Before upgrading from `0.2.x` on an existing save, clear any railcars off the old plant tracks and west mainline segment (`oojnpx`) west of Ela.
 
 ## Changelog
+
+### 0.3.3
+
+- Yard light poles: much brighter bulbs, and each throws a bright pool of light on the ground below (aimed straight down, tighter beam). The small glow lights at the bulbs are gone; they were crowding out the pools.
 
 ### 0.3.2
 

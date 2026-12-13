@@ -22,6 +22,7 @@ namespace ElaMeatPacking
             public Light Spot;
             public Light Glow;        // small point light at the bulb, so the lamp itself reads as lit
             public float GlowPeak;
+            public Color BulbPeak = new Color(5.5f, 4.4f, 2.4f);   // bulb glow at full brightness
             public Material BulbMat;
             public float PeakIntensity;
             public float LightLevelOffset; // small per-lamp/bank stagger around 0.70 / 0.80
@@ -123,41 +124,31 @@ namespace ElaMeatPacking
                     lightGo.layer = layer;
                     lightGo.transform.SetParent(go.transform, false);
                     lightGo.transform.localPosition = new Vector3(0f, 7.02f, 1.35f);
-                    // Aim downward and slightly outward into the yard/pen
-                    lightGo.transform.localRotation = Quaternion.Euler(78f, 0f, 0f);
+                    // Aim almost straight down: a bright pool of light on the ground under the lamp
+                    lightGo.transform.localRotation = Quaternion.Euler(84f, 0f, 0f);
 
                     var spot = lightGo.AddComponent<Light>();
                     spot.type = LightType.Spot;
                     spot.color = new Color(1.0f, 0.84f, 0.54f); // warm 1940s-50s incandescent tungsten!
-                    spot.range = sp.Range;
-                    spot.spotAngle = 114f;
+                    spot.range = Mathf.Min(sp.Range, 20f);
+                    spot.spotAngle = 96f;
+                    spot.innerSpotAngle = 48f;
                     spot.intensity = 0f;
                     spot.shadows = LightShadows.None;
                     spot.enabled = false;
 
-                    // A small warm point light right at the bulb: lights the inside of the shade and the
-                    // top of the pole, so each lamp shows as a light source from across the yard at night.
-                    var glowGo = new GameObject("Glow");
-                    glowGo.layer = layer;
-                    glowGo.transform.SetParent(go.transform, false);
-                    glowGo.transform.localPosition = new Vector3(0f, 6.98f, 1.35f);
-                    var glow = glowGo.AddComponent<Light>();
-                    glow.type = LightType.Point;
-                    glow.color = new Color(1.0f, 0.82f, 0.52f);
-                    glow.range = 3.5f;
-                    glow.intensity = 0f;
-                    glow.shadows = LightShadows.None;
-                    glow.enabled = false;
+                    // No separate point light at the bulb: URP lights each object (the ground included)
+                    // with only a few lights, so extra glow lights crowd out the spots' pools. The bulb's
+                    // own glow (a bright emissive material) shows the lamp as lit instead.
 
                     // Stagger dusk/dawn thresholds slightly so yard lamps click on naturally one by one!
                     float offset = (((i * 37) % 10) - 4.5f) * 0.004f; // -0.018 .. +0.018
                     _lights.Add(new ManagedLight
                     {
                         Spot = spot,
-                        Glow = glow,
-                        GlowPeak = 1.6f,
                         BulbMat = bulbMat,
-                        PeakIntensity = sp.PeakIntensity,
+                        BulbPeak = new Color(18f, 14.5f, 7.5f),
+                        PeakIntensity = sp.PeakIntensity * 2.6f,
                         LightLevelOffset = offset,
                         IsOn = false,
                         Level = 0f,
@@ -343,7 +334,7 @@ namespace ElaMeatPacking
             if (l.BulbMat != null && l.BulbMat.HasProperty("_EmissionColor"))
             {
                 l.BulbMat.SetColor("_EmissionColor", lit
-                    ? new Color(5.5f, 4.4f, 2.4f) * l.Level
+                    ? l.BulbPeak * l.Level
                     : Color.black);
             }
         }
